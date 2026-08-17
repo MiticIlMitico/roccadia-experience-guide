@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
         {/* Brand Column */}
         <div className="space-y-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#963E27] to-[#732E1C] flex items-center justify-center text-white font-serif font-bold text-xl shadow-md">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#963E27] to-[#732E1C] flex items-center justify-center text-white font-serif font-bold text-xl shadow-md">
               R
             </div>
             <div>
@@ -24,7 +24,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <p className="text-xs text-slate-300 leading-relaxed">
-            {TENUTA_INFO.history} {TENUTA_INFO.extension}. Un'esperienza autentica di relax rurale, alta ristorazione e scoperta della Sicilia orientale.
+            {TENUTA_INFO.history} {TENUTA_INFO.extension}. Un soggiorno autentico tra relax rurale, sport all'aria aperta e borghi marinari.
           </p>
 
           <div className="flex items-center text-xs text-amber-300 space-x-1">
@@ -53,19 +53,13 @@ export const Footer: React.FC = () => {
                 {TENUTA_INFO.phone} (Reception)
               </a>
             </li>
-            <li className="flex items-center">
-              <Mail className="w-4 h-4 mr-2.5 text-[#963E27]" />
-              <a href={`mailto:${TENUTA_INFO.email}`} className="hover:underline">
-                {TENUTA_INFO.email}
-              </a>
-            </li>
             <li className="flex items-start">
               <MapPin className="w-4 h-4 mr-2.5 text-[#963E27] shrink-0 mt-0.5" />
-              <span>Contrada Roccadia, 96013 Carlentini (SR), Sicilia, Italia</span>
+              <span>{TENUTA_INFO.fullAddress}</span>
             </li>
             <li className="flex items-center">
               <Globe className="w-4 h-4 mr-2.5 text-[#963E27]" />
-              <span>Coordinate GPS: 37.2831 N, 15.0142 E</span>
+              <span>Coordinate GPS: {TENUTA_INFO.coordinates}</span>
             </li>
           </ul>
         </div>
@@ -73,28 +67,24 @@ export const Footer: React.FC = () => {
         {/* Strategic Distances summary */}
         <div className="space-y-3">
           <h4 className="font-serif font-bold text-lg text-[#D9A05B]">
-            Tempi di Spostamento
+            Tutto a Meno di 30 Minuti
           </h4>
           <ul className="space-y-2 text-xs text-slate-300">
             <li className="flex justify-between border-b border-slate-800 pb-1">
-              <span>Brucoli (Fiordo & Mare)</span>
-              <strong className="text-white">25 min (20 km)</strong>
+              <span>Lentini / Pasticceria & Dolci</span>
+              <strong className="text-white">12 min (8 km)</strong>
             </li>
             <li className="flex justify-between border-b border-slate-800 pb-1">
-              <span>Pantalica (Necropoli UNESCO)</span>
-              <strong className="text-white">40 min (30 km)</strong>
+              <span>Agnone Bagni (Spiaggia & Vista Etna)</span>
+              <strong className="text-white">18 min (16 km)</strong>
             </li>
             <li className="flex justify-between border-b border-slate-800 pb-1">
-              <span>Siracusa / Ortigia</span>
-              <strong className="text-white">35 min (35 km)</strong>
+              <span>Brucoli (Fiordo, Gommone & Pesce)</span>
+              <strong className="text-white">22 min (20 km)</strong>
             </li>
             <li className="flex justify-between border-b border-slate-800 pb-1">
-              <span>Etna Sud (Nicolosi / Quad)</span>
-              <strong className="text-white">50 min (50 km)</strong>
-            </li>
-            <li className="flex justify-between border-b border-slate-800 pb-1">
-              <span>Lentini & Museo Archeologico</span>
-              <strong className="text-white">15 min (10 km)</strong>
+              <span>Sortino (Pizzoli & Valle Anapo)</span>
+              <strong className="text-white">30 min (28 km)</strong>
             </li>
           </ul>
         </div>
@@ -102,8 +92,8 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400">
-        <p>© 2026 Tenuta di Roccadia Guest Experience App. All rights reserved.</p>
-        <p className="mt-2 sm:mt-0">Progettato per una permanenza memorabile a Carlentini.</p>
+        <p>© 2026 Tenuta di Roccadia Guest Experience Guide.</p>
+        <p className="mt-2 sm:mt-0">Creato per vivere al meglio i 3 giorni a Carlentini e dintorni.</p>
       </div>
     </footer>
   );

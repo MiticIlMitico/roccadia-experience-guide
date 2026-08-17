@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroBanner } from './components/HeroBanner';
-import { InteractivePlanner } from './components/InteractivePlanner';
-import { ItineraryThreeDays } from './components/ItineraryThreeDays';
-import { FlavorsShop } from './components/FlavorsShop';
-import { TravelChecklist } from './components/TravelChecklist';
+import { DayPlansView } from './components/DayPlansView';
+import { SpotsExplorer } from './components/SpotsExplorer';
+import { DiningGuide } from './components/DiningGuide';
+import { SelectedPhotosGallery } from './components/SelectedPhotosGallery';
 import { Footer } from './components/Footer';
-import { EXPERIENCES } from './data/roccadiaData';
+import { ALL_SPOTS } from './data/roccadiaData';
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'explore' | 'itinerary' | 'flavors' | 'checklist'>('explore');
+  const [activeTab, setActiveTab] = useState<'piani' | 'esplora' | 'ristoranti' | 'galleria'>('piani');
   const [completedIds, setCompletedIds] = useState<string[]>(() => {
     try {
-      const saved = localStorage.getItem('roccadia_completed_experiences');
+      const saved = localStorage.getItem('roccadia_completed_spots');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -21,7 +21,7 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem('roccadia_completed_experiences', JSON.stringify(completedIds));
+      localStorage.setItem('roccadia_completed_spots', JSON.stringify(completedIds));
     } catch (e) {
       console.error(e);
     }
@@ -33,10 +33,6 @@ export const App: React.FC = () => {
     );
   };
 
-  const handleClearAll = () => {
-    setCompletedIds([]);
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#1E293B]">
       {/* Header Navbar */}
@@ -44,40 +40,36 @@ export const App: React.FC = () => {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         completedCount={completedIds.length}
-        totalCount={EXPERIENCES.length}
       />
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 md:px-6 py-4 space-y-8">
         
         {/* Top Hero Banner */}
-        <HeroBanner onStartExplore={() => setActiveTab('explore')} />
+        <HeroBanner
+          onStartExplore={() => setActiveTab('esplora')}
+          onOpenPlans={() => setActiveTab('piani')}
+        />
 
         {/* Tab Views */}
-        {activeTab === 'explore' && (
-          <InteractivePlanner
-            experiences={EXPERIENCES}
+        {activeTab === 'piani' && (
+          <DayPlansView />
+        )}
+
+        {activeTab === 'esplora' && (
+          <SpotsExplorer
+            spots={ALL_SPOTS}
             completedIds={completedIds}
             onToggleCompleted={handleToggleCompleted}
           />
         )}
 
-        {activeTab === 'itinerary' && (
-          <ItineraryThreeDays />
+        {activeTab === 'ristoranti' && (
+          <DiningGuide />
         )}
 
-        {activeTab === 'flavors' && (
-          <FlavorsShop />
-        )}
-
-        {activeTab === 'checklist' && (
-          <TravelChecklist
-            experiences={EXPERIENCES}
-            completedIds={completedIds}
-            onToggleCompleted={handleToggleCompleted}
-            onClearAll={handleClearAll}
-            onGoExplore={() => setActiveTab('explore')}
-          />
+        {activeTab === 'galleria' && (
+          <SelectedPhotosGallery />
         )}
 
       </main>

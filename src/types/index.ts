@@ -1,54 +1,54 @@
-export type LocationCategory = 'in_tenuta' | 'nei_dintorni_vicini' | 'gita_giornata';
+export type LocationCategory = 'in_tenuta' | 'entro_15_min' | 'entro_30_min';
 
-export type ExperienceVibe = 'relax' | 'avventura' | 'food' | 'cultura';
+export type ExperienceTimeSlot = 'giorno' | 'tramonto' | 'sera' | 'tutto_il_giorno';
 
-export type TimeOfDay = 'mattina' | 'pomeriggio' | 'sera';
+export type ExperienceType = 'tenuta_sport' | 'mare_calette' | 'ristoranti_aperitivi' | 'cultura_natura';
 
-export interface Experience {
+export interface Spot {
   id: string;
   title: string;
   subtitle: string;
   category: LocationCategory;
-  vibe: ExperienceVibe[];
-  timeOfDay: TimeOfDay[];
+  type: ExperienceType;
+  timeSlot: ExperienceTimeSlot[];
   distanceKm: number;
   driveTimeMinutes: number;
-  locationName: string;
+  town: string;
   description: string;
-  highlights: string[];
-  photoUrl: string;
+  mustDoOrEat: string[];
+  recommendedVenueOrDish?: string;
+  photoUrl?: string; // only if in selected photos
   practicalTips: string;
-  requiresCar: boolean;
-  recommendedGear?: string;
-  bookingInfo?: string;
+  priceLevel?: '€' | '€€' | '€€€';
   googleMapsQuery: string;
+  hasCarRequired: boolean;
   featured?: boolean;
 }
 
-export interface DayItineraryStep {
-  timeSlot: string;
+export interface DayPlanSlot {
+  period: string;
   title: string;
-  location: string;
+  spotName: string;
+  townAndDistance: string;
   description: string;
-  gearNeeded?: string;
-  proTip: string;
+  whatToOrderOrDo: string;
   photoUrl?: string;
-  experienceId?: string;
+  mapsQuery: string;
 }
 
-export interface DayItinerary {
-  dayNumber: number;
-  title: string;
-  tagline: string;
-  theme: string;
-  steps: DayItineraryStep[];
-}
-
-export interface FlavorProduct {
+export interface FullDayPlan {
   id: string;
   name: string;
-  category: 'piatto' | 'prodotto' | 'bevanda';
-  description: string;
-  origin: string;
-  iconName: string;
+  tagline: string;
+  targetVibe: string;
+  totalKmEstimate: number;
+  badge: string;
+  slots: DayPlanSlot[];
+}
+
+export interface SelectedPhoto {
+  id: string;
+  url: string;
+  caption: string;
+  tag: string;
 }
