@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# System / OS files
+.DS_Store
+*.log
+
+# Raw phone media (large 8GB MOV videos and HEIC files)
+VideoEFotoRoccadiaDalTelefono/

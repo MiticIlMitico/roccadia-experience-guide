@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-terracotta: #963E27;
+    --color-terracotta-dark: #732E1C;
+    --color-olive: #4A5D4E;
+    --color-olive-dark: #354438;
+    --color-amber: #D9A05B;
+    --color-sand: #FDFBF7;
+    --color-sand-card: #F7F3EB;
+    --color-slate-dark: #1E293B;
+    --color-azure: #2C5282;
+  }
+  
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--color-sand);
+    color: var(--color-slate-dark);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Glassmorphism & Custom UI Utilities */
+.glass-panel {
+  background: rgba(253, 251, 247, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(150, 62, 39, 0.12);
+}
+
+.glass-panel-dark {
+  background: rgba(30, 41, 59, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-elevation {
+  box-shadow: 0 10px 30px -10px rgba(150, 62, 39, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-elevation:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(150, 62, 39, 0.16), 0 8px 20px -4px rgba(0, 0, 0, 0.06);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F3EB;
+}
+::-webkit-scrollbar-thumb {
+  background: #D9A05B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #963E27;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
