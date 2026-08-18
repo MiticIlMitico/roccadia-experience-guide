@@ -5,8 +5,8 @@ export const TENUTA_INFO = {
   town: "Carlentini (SR)",
   fullAddress: "Contrada Roccadia, 96013 Carlentini (SR), Sicilia",
   coordinates: "37.2831, 15.0142",
-  history: "Antico monastero cistercense fondato nel 1070 d.C. dal Conte Ruggero d'Altavilla, intriso di storia e devozione alla Madonna di Roccadia.",
-  extension: "14 Ettari di agrumeti biologici, sentieri botanici e vista Etna",
+  history: "Antico monastero cistercense fondato nel 1070 d.C. dal Conte Ruggero d'Altavilla, incastonato tra 14 ettari di agrumeti biologici.",
+  extension: "14 Ettari di agrumeti, parco botanico, 3 piscine e vista panoramica sull'Etna",
   phone: "+39 095 990142",
   website: "https://www.roccadia.com",
 };
@@ -15,44 +15,300 @@ export const SELECTED_PHOTOS: SelectedPhoto[] = [
   {
     id: "photo_1",
     url: "/photos/selected_1.jpg",
-    caption: "Spazi aperti e quiete tra le colline della Tenuta di Roccadia",
+    caption: "Quiete rurale tra le colline e gli agrumeti di Carlentini",
     tag: "Tenuta"
   },
   {
     id: "photo_2",
     url: "/photos/selected_2.jpg",
-    caption: "Scorcio autentico della vita in agriturismo a Carlentini",
+    caption: "Atmosfera senza tempo tra i viali e la vegetazione mediterranea",
     tag: "Atmosfera"
   },
   {
     id: "photo_3",
     url: "/photos/selected_3.jpg",
-    caption: "La campagna siciliana e la vegetazione rigogliosa",
+    caption: "La luce calda del sole siciliano sulle terrazze della tenuta",
     tag: "Natura"
   },
   {
     id: "photo_4",
     url: "/photos/selected_4.jpg",
-    caption: "Angoli di relax immersi negli agrumeti secolari",
+    caption: "Angoli di decompressione e paesaggi rurali",
     tag: "Relax"
   },
   {
     id: "photo_5",
     url: "/photos/selected_5.jpg",
-    caption: "Momenti di serenità e panorama rurale",
+    caption: "La vista aperta sulla piana di Catania fino alle pendici dell'Etna",
     tag: "Panorama"
   },
   {
     id: "photo_6",
     url: "/photos/selected_6.jpg",
-    caption: "Architettura rurale e dettagli della struttura storica",
-    tag: "Struttura"
+    caption: "Dettagli in pietra e architettura rurale monastica",
+    tag: "Architettura"
   },
   {
     id: "photo_7",
     url: "/photos/selected_7.jpg",
-    caption: "Vista e tramonto sulle colline di Carlentini",
+    caption: "I toni dorati del tramonto che chiudono la giornata in campagna",
     tag: "Tramonto"
+  }
+];
+
+export const FULL_DAY_PLANS: FullDayPlan[] = [
+  {
+    id: "piano-tenuta-brucoli",
+    name: "Giorno in Tenuta & Serata a Brucoli",
+    tagline: "Sport, maneggio e relax in piscina di giorno, aperifish al fiordo la sera.",
+    targetVibe: "Relax, Sport & Notte al Mare",
+    totalKmEstimate: 20,
+    badge: "Giorno 1",
+    coverPhoto: "/photos/selected_1.jpg",
+    slots: [
+      {
+        period: "Mattina",
+        timeRange: "09:30 – 12:30",
+        title: "Tiro con Carabina, Fattoria & Cavalli",
+        spotName: "Tenuta di Roccadia",
+        townAndDistance: "In Tenuta • 0 km",
+        description: "Sessione di tiro sportivo al bersaglio tra i colli e passeggiata guidata a cavallo all'ombra degli agrumeti.",
+        whatToOrderOrDo: "Attrezzatura fornita in reception, passeggiata a cavallo consigliata alle 11:00.",
+        photoUrl: "/photos/selected_2.jpg",
+        mapsQuery: "Agriturismo+Roccadia+Carlentini"
+      },
+      {
+        period: "Pranzo",
+        timeRange: "13:00 – 15:00",
+        title: "Pranzo Contadino a Chilometro Zero",
+        spotName: "Ristorante Roccadia",
+        townAndDistance: "In Tenuta • 0 km",
+        description: "Cucina della tradizione servita in veranda con pasta fresca di grani antichi e prodotti biologici del feudo.",
+        whatToOrderOrDo: "Antipasto della casa con formaggi iblei, calice di vino locale e cannolo finale.",
+        photoUrl: "/photos/selected_5.jpg",
+        mapsQuery: "Agriturismo+Roccadia+Carlentini"
+      },
+      {
+        period: "Pomeriggio",
+        timeRange: "15:30 – 18:30",
+        title: "Solarium alle 3 Piscine & Calcetto",
+        spotName: "Piscine Panoramiche",
+        townAndDistance: "In Tenuta • 0 km",
+        description: "Pomeriggio rigenerante sui lettini a bordo vasca con vista aperta sulla piana fino al vulcano.",
+        whatToOrderOrDo: "Accesso solarium con servizio drink a bordo piscina o partita a calcetto.",
+        photoUrl: "/photos/selected_3.jpg",
+        mapsQuery: "Agriturismo+Roccadia+Carlentini"
+      },
+      {
+        period: "Tramonto",
+        timeRange: "19:00 – 20:30",
+        title: "Aperifish sul Fiordo di Brucoli",
+        spotName: "SUDcafè / Vita Brucoli",
+        townAndDistance: "Brucoli • 20 km (24 min)",
+        description: "Tavolo a pelo d'acqua di fronte al Castello Aragonese per ammirare il calar del sole con fritturina di paranza.",
+        whatToOrderOrDo: "Aperi-fish con calice di Catarratto o Spritz siciliano all'arancia rossa.",
+        mapsQuery: "SUDcafe+Brucoli"
+      },
+      {
+        period: "Cena",
+        timeRange: "20:30 – 23:00",
+        title: "Cena di Pesce Fresco nel Borgo Marinaro",
+        spotName: "I Rizzari / Alcastello",
+        townAndDistance: "Brucoli • Porto Canale",
+        description: "Spaghetti ai ricci di mare e pescato del giorno cucinato secondo tradizione marinara.",
+        whatToOrderOrDo: "Spaghetti ai ricci di mare, crudi di gambero rosso e vino Etna Bianco DOC.",
+        mapsQuery: "Ristorante+I+Rizzari+Brucoli"
+      }
+    ]
+  },
+  {
+    id: "piano-calette-gommone",
+    name: "Calette in Gommone & Scogliere",
+    tagline: "Navigazione verso Baia di Arcile e Faro di Santa Croce, con aperitivo al mare.",
+    targetVibe: "Snorkeling, Barca & Fiordi",
+    totalKmEstimate: 22,
+    badge: "Giorno 2",
+    coverPhoto: "/photos/selected_4.jpg",
+    slots: [
+      {
+        period: "Mattina",
+        timeRange: "09:00 – 13:00",
+        title: "Gommone alla Baia di Arcile & Grotte",
+        spotName: "Marina di Brucoli",
+        townAndDistance: "Brucoli • 20 km (22 min)",
+        description: "Noleggio gommone 40cv senza patente per raggiungere lo Scoglio della Tartaruga e le Grotte del Saraceno.",
+        whatToOrderOrDo: "Noleggio mezza giornata con maschera per snorkeling tra acque cristalline.",
+        photoUrl: "/photos/selected_4.jpg",
+        mapsQuery: "Marina+di+Brucoli"
+      },
+      {
+        period: "Pranzo",
+        timeRange: "13:00 – 15:00",
+        title: "Spaghetti alle Vongole al Porto Canale",
+        spotName: "Trattorie di Brucoli",
+        townAndDistance: "Brucoli • Centro",
+        description: "Sosta informale in trattoria per assaporare i primi piatti a base di frutti di mare appena pescati.",
+        whatToOrderOrDo: "Spaghetti alle vongole veraci o sauté di cozze locali.",
+        mapsQuery: "Brucoli+Augusta+Ristorante"
+      },
+      {
+        period: "Pomeriggio",
+        timeRange: "15:30 – 18:30",
+        title: "Tintarella al Faro o Idromassaggio in Tenuta",
+        spotName: "Faro di Santa Croce / Roccadia",
+        townAndDistance: "Augusta • 15 min",
+        description: "Scogliere scenografiche al Faro di Santa Croce o rientro all'idromassaggio privato della tenuta.",
+        whatToOrderOrDo: "Scarpe da scoglio per il faro o relax in agriturismo.",
+        photoUrl: "/photos/selected_6.jpg",
+        mapsQuery: "Faro+di+Santa+Croce+Augusta"
+      },
+      {
+        period: "Aperitivo",
+        timeRange: "19:00 – 20:30",
+        title: "Cocktail d'Autore & Musica Lounge",
+        spotName: "Vita Brucoli",
+        townAndDistance: "Brucoli • Baia",
+        description: "Atmosfera rilassata sul lungomare illuminato dalle luci del borgo e delle barche ormeggiate.",
+        whatToOrderOrDo: "Cocktail signature con agrumi di Sicilia o vino frizzante vulcanico.",
+        mapsQuery: "Vita+Brucoli"
+      },
+      {
+        period: "Cena",
+        timeRange: "20:30 – 23:00",
+        title: "Cena Gourmet a Bordo Fiordo",
+        spotName: "Ristorante Alcastello",
+        townAndDistance: "Brucoli",
+        description: "Cena raffinata con vista diretta sulle mura del castello del XV secolo bagnato dal mare.",
+        whatToOrderOrDo: "Tartare di tonno rosso e grigliata di calamari e gamberoni.",
+        mapsQuery: "Ristorante+Alcastello+Brucoli"
+      }
+    ]
+  },
+  {
+    id: "piano-spiaggia-agnone",
+    name: "Spiaggia Vista Etna & Gusto Tradizionale",
+    tagline: "Granita con brioscia a Lentini, spiaggia ad Agnone Bagni e cena autentica.",
+    targetVibe: "Spiaggia, Tradizione & Panorama",
+    totalKmEstimate: 25,
+    badge: "Giorno 3",
+    coverPhoto: "/photos/selected_6.jpg",
+    slots: [
+      {
+        period: "Mattina",
+        timeRange: "09:00 – 12:30",
+        title: "Colazione da Navarria & Spiaggia d'Oro",
+        spotName: "Pasticceria Navarria -> Agnone",
+        townAndDistance: "Lentini (8 km) -> Agnone (16 km)",
+        description: "Celebre granita di mandorla con brioscia col tuppo a Lentini, poi nuotate sulla spiaggia dorata con l'Etna sullo sfondo.",
+        whatToOrderOrDo: "Granita e cannolo da Navarria, poi telo mare sul litorale di Agnone.",
+        mapsQuery: "Pasticceria+Navarria+Lentini"
+      },
+      {
+        period: "Pranzo",
+        timeRange: "13:00 – 15:00",
+        title: "Terrazza Panoramica o Pane Cunzato Caldo",
+        spotName: "Il Triangolo / Pane Condito Agnone",
+        townAndDistance: "Agnone Bagni • Lungomare",
+        description: "Pranzo sul mare con vista sul golfo di Catania gustando pesce fresco o pane caldo artigianale.",
+        whatToOrderOrDo: "Pane cunzato caldo con primosale e origano, o linguine allo scoglio.",
+        mapsQuery: "Il+Triangolo+Ristorante+Agnone+Bagni"
+      },
+      {
+        period: "Pomeriggio",
+        timeRange: "15:30 – 18:30",
+        title: "Tiro con Carabina & Quiete in Tenuta",
+        spotName: "Tenuta di Roccadia",
+        townAndDistance: "In Tenuta • 0 km",
+        description: "Rientro pomeridiano all'ombra degli agrumeti, prova di tiro a segno sportivo e idromassaggio.",
+        whatToOrderOrDo: "Richiedi la postazione di tiro in reception o rilassati nei giardini.",
+        photoUrl: "/photos/selected_1.jpg",
+        mapsQuery: "Agriturismo+Roccadia+Carlentini"
+      },
+      {
+        period: "Tramonto",
+        timeRange: "19:00 – 20:30",
+        title: "L'Ora d'Oro sulle Colline di Carlentini",
+        spotName: "Belvedere Tenuta Roccadia",
+        townAndDistance: "In Tenuta • 0 km",
+        description: "Uno dei momenti più suggestivi: i raggi del tramonto che illuminano la piana e la silhouette del vulcano.",
+        whatToOrderOrDo: "Calice di Nerello Mascalese con bruschette all'Olio EVO del feudo.",
+        photoUrl: "/photos/selected_7.jpg",
+        mapsQuery: "Agriturismo+Roccadia+Carlentini"
+      },
+      {
+        period: "Cena",
+        timeRange: "20:30 – 23:00",
+        title: "Cena Marinara da Paolo al Nuovo Mulino",
+        spotName: "Da Paolo al Nuovo Mulino",
+        townAndDistance: "Carlentini • 7 km (10 min)",
+        description: "Cena in una delle trattorie più stimate dell'entroterra per generosi piatti di pesce fresco e primi marinari.",
+        whatToOrderOrDo: "Gran antipasto misto di mare e cavatelli ai frutti di mare.",
+        mapsQuery: "Ristorante+Da+Paolo+Al+Nuovo+Mulino+Carlentini"
+      }
+    ]
+  },
+  {
+    id: "piano-canyon-pantalica-sortino",
+    name: "Canyon di Pantalica & Pizzoli a Sortino",
+    tagline: "Archeo-trekking UNESCO nel canyon calcareo, bagno nel fiume Anapo e cena tipica.",
+    targetVibe: "Natura Selvaggia & Fiumi d'Acqua Dolce",
+    totalKmEstimate: 30,
+    badge: "Avventura",
+    coverPhoto: "/photos/selected_2.jpg",
+    slots: [
+      {
+        period: "Mattina",
+        timeRange: "08:30 – 13:00",
+        title: "Trekking UNESCO & Bagno nel Fiume Anapo",
+        spotName: "Riserva Pantalica (Varco Sortino)",
+        townAndDistance: "Sortino • 28 km (32 min)",
+        description: "Discesa nel canyon calcareo tra 5.000 tombe rupestri e bagno rigenerante nelle pozze d'acqua dolce cristallina.",
+        whatToOrderOrDo: "Scarpe da ginnastica/trekking, costume sotto i vestiti e 1.5L d'acqua a persona.",
+        mapsQuery: "Riserva+Naturale+Orientata+Pantalica+Sortino"
+      },
+      {
+        period: "Pranzo",
+        timeRange: "13:00 – 14:30",
+        title: "Picnic d'Autore nella Valle dell'Anapo",
+        spotName: "Aree Sosta Fluviali",
+        townAndDistance: "Valle dell'Anapo",
+        description: "Pausa pranzo all'ombra dei platani secolari lungo il corso dell'Anapo con pane di Lentini farcito.",
+        whatToOrderOrDo: "Pane di Lentini al sesamo con caciocavallo ibleo e pomodori secchi.",
+        mapsQuery: "Riserva+Naturale+Orientata+Pantalica+Sortino"
+      },
+      {
+        period: "Pomeriggio",
+        timeRange: "15:00 – 18:30",
+        title: "Borgo di Sortino & Rientro in Agriturismo",
+        spotName: "Sortino Centro / Roccadia",
+        townAndDistance: "Sortino • 25 min",
+        description: "Passeggiata tra le chiese barocche e le botteghe del miele di timo, prima di rientrare in tenuta per doccia e relax.",
+        whatToOrderOrDo: "Acquisto del rinomato Miele di Timo dei Monti Iblei.",
+        photoUrl: "/photos/selected_3.jpg",
+        mapsQuery: "Sortino+Siracusa"
+      },
+      {
+        period: "Tramonto",
+        timeRange: "19:00 – 20:30",
+        title: "Aperitivo in Bottega Roccadia",
+        spotName: "Tenuta di Roccadia",
+        townAndDistance: "In Tenuta • 0 km",
+        description: "Degustazione dei prodotti biologici aziendali nel silenzio della campagna.",
+        whatToOrderOrDo: "Pane casereccio con Olio EVO appena franto e calice di vino siciliano.",
+        photoUrl: "/photos/selected_5.jpg",
+        mapsQuery: "Agriturismo+Roccadia+Carlentini"
+      },
+      {
+        period: "Cena",
+        timeRange: "20:30 – 23:00",
+        title: "Cena con i Famosi Pizzoli di Sortino",
+        spotName: "Pizzoleria Cantunera",
+        townAndDistance: "Sortino • 28 km (30 min)",
+        description: "La vera gloria gastronomica locale: il Pizzolo croccante cotto a legna, farcito e servito fumante.",
+        whatToOrderOrDo: "Pizzolo classico salsiccia e verdure + Pizzolo dolce al pistacchio di Bronte.",
+        mapsQuery: "Pizzoleria+Cantunera+Sortino"
+      }
+    ]
   }
 ];
 
@@ -61,7 +317,7 @@ export const ALL_SPOTS: Spot[] = [
   {
     id: "tiro-carabina-calcetto",
     title: "Tiro con la Carabina & Campo da Calcetto",
-    subtitle: "Attività sportive all'aperto nella tenuta",
+    subtitle: "Attività sportive all'aria aperta nella tenuta",
     category: "in_tenuta",
     type: "tenuta_sport",
     timeSlot: ["giorno", "tutto_il_giorno"],
@@ -433,236 +689,5 @@ export const ALL_SPOTS: Spot[] = [
     googleMapsQuery: "Pizzoleria+Cantunera+Sortino",
     hasCarRequired: true,
     featured: true
-  }
-];
-
-export const FULL_DAY_PLANS: FullDayPlan[] = [
-  {
-    id: "piano-tenuta-brucoli",
-    name: "Piano 1: 'Giorno in Tenuta & Serata a Brucoli'",
-    tagline: "Sport, cavalli, tiro carabina e piscina di giorno -> Aperitivo sul fiordo e pesce la sera",
-    targetVibe: "Relax, Sport & Vita Notturna al Mare",
-    totalKmEstimate: 20,
-    badge: "Consigliato Giorno 1",
-    slots: [
-      {
-        period: "Mattina (09:00 - 13:00)",
-        title: "Tiro con la Carabina, Fattoria Didattica & Maneggio",
-        spotName: "Tenuta di Roccadia",
-        townAndDistance: "In Struttura (0 km)",
-        description: "Inizia con la visita orientativa della tenuta, incontro con gli animali e sessione al bersaglio di tiro con la carabina ad aria compressa, seguito da una passeggiata a cavallo tra gli agrumeti.",
-        whatToOrderOrDo: "Chiedi in reception l'attrezzatura per il tiro e prenota il cavallo per le 11:30.",
-        photoUrl: "/photos/selected_1.jpg",
-        mapsQuery: "Agriturismo+Roccadia+Carlentini"
-      },
-      {
-        period: "Pranzo (13:00 - 15:00)",
-        title: "Pranzo Contadino a Km Zero in Veranda",
-        spotName: "Ristorante Roccadia",
-        townAndDistance: "In Struttura (0 km)",
-        description: "Assapora gli antipasti tipici con formaggi iblei, olive del feudo, pasta fresca con grani antichi e grigliata mista.",
-        whatToOrderOrDo: "Menu del giorno con calice di vino locale e cannolo finale.",
-        photoUrl: "/photos/selected_5.jpg",
-        mapsQuery: "Agriturismo+Roccadia+Carlentini"
-      },
-      {
-        period: "Pomeriggio (15:30 - 18:30)",
-        title: "Relax alle Piscine Panoramiche & Calcetto",
-        spotName: "Solarium & Piscine Roccadia",
-        townAndDistance: "In Struttura (0 km)",
-        description: "Pomeriggio al sole con lettini prendisole, bagni rinfrescanti nelle 3 piscine esterne con vista Etna o partita a calcetto.",
-        whatToOrderOrDo: "Costume, telo mare e drink rinfrescante a bordo piscina.",
-        photoUrl: "/photos/selected_3.jpg",
-        mapsQuery: "Agriturismo+Roccadia+Carlentini"
-      },
-      {
-        period: "Aperitivo / Tramonto (19:00 - 20:30)",
-        title: "Aperifish al Tramonto sul Fiordo",
-        spotName: "SUDcafè / Vita Brucoli",
-        townAndDistance: "Brucoli (20 km - 24 min)",
-        description: "Breve tragitto in auto fino al borgo marinaro di Brucoli. Siediti a pelo d'acqua per ammirare il tramonto sul Castello Aragonese.",
-        whatToOrderOrDo: "Aperi-fish con frittura di paranza e calice di vino bianco dell'Etna DOC.",
-        mapsQuery: "SUDcafe+Brucoli"
-      },
-      {
-        period: "Cena & Serata (20:30 - 23:30)",
-        title: "Cena di Pesce Fresco nel Borgo dei Pescatori",
-        spotName: "Ristorante I Rizzari / Alcastello",
-        townAndDistance: "Brucoli (Porto Canale)",
-        description: "Cena sotto le stelle con pescato del giorno, crudi di mare o spaghetti ai ricci, e passeggiata rilassata lungo il molo.",
-        whatToOrderOrDo: "Spaghetti ai ricci di mare o pescato al sale.",
-        mapsQuery: "Ristorante+I+Rizzari+Brucoli"
-      }
-    ]
-  },
-  {
-    id: "piano-calette-gommone",
-    name: "Piano 2: 'Mare, Calette in Gommone & Scogliere'",
-    tagline: "Navigazione tra Baia di Arcile e Faro di Santa Croce -> Pranzo e Aperitivo Marino",
-    targetVibe: "Avventura Mare, Snorkeling & Gastronomia Costiera",
-    totalKmEstimate: 22,
-    badge: "Consigliato Giorno 2",
-    slots: [
-      {
-        period: "Mattina (09:00 - 13:00)",
-        title: "Noleggio Gommone & Snorkeling alla Baia di Arcile",
-        spotName: "Porto Canale & Baia di Arcile",
-        townAndDistance: "Brucoli (20 km - 22 min)",
-        description: "Prendi un gommone 40cv senza patente alla marina di Brucoli. Naviga verso la magnifica Baia di Arcile (Scoglio della Tartaruga) e le Grotte Marine per tuffi in acque caraibiche.",
-        whatToOrderOrDo: "Noleggio mezza giornata (09:00 - 13:00) con maschera e boccaglio per snorkeling.",
-        mapsQuery: "Marina+di+Brucoli"
-      },
-      {
-        period: "Pranzo (13:00 - 15:00)",
-        title: "Pranzo al Porto con Spaghetti alle Vongole",
-        spotName: "Trattorie del Porto di Brucoli",
-        townAndDistance: "Brucoli Centro",
-        description: "Rientra al porto e accomodati in una delle trattorie tipiche per gustare pasta alle vongole veraci o sauté di cozze appena sbarcato.",
-        whatToOrderOrDo: "Spaghetti alle vongole o antipasto di mare caldo.",
-        mapsQuery: "Brucoli+Augusta+Ristorante"
-      },
-      {
-        period: "Pomeriggio (15:30 - 18:30)",
-        title: "Relax Scogliera al Faro di Santa Croce o Rientro in SPA",
-        spotName: "Faro di Santa Croce / Tenuta Roccadia",
-        townAndDistance: "Augusta / Roccadia (15-20 min)",
-        description: "Pomeriggio di tintarella sulle scogliere del Faro di Santa Croce oppure rientro alla Tenuta di Roccadia per un idromassaggio rigenerante.",
-        whatToOrderOrDo: "Scarpe da scoglio per il faro o accesso idromassaggio in tenuta.",
-        photoUrl: "/photos/selected_4.jpg",
-        mapsQuery: "Faro+di+Santa+Croce+Augusta"
-      },
-      {
-        period: "Aperitivo / Tramonto (19:00 - 20:30)",
-        title: "Cocktail d'Autore con Musica Lounge",
-        spotName: "Vita Brucoli / Al Pontile",
-        townAndDistance: "Brucoli (20 km)",
-        description: "Goditi l'ora d'oro dell'aperitivo con un cocktail rinfrescante mentre le luci del borgo si accendono sulle barchette dei pescatori.",
-        whatToOrderOrDo: "Spritz all'arancia rossa o cocktail analcolico ai frutti esotici.",
-        mapsQuery: "Vita+Brucoli"
-      },
-      {
-        period: "Cena & Serata (20:30 - 23:30)",
-        title: "Cena Gourmet a Bordo Fiordo",
-        spotName: "Ristorante Alcastello",
-        townAndDistance: "Brucoli",
-        description: "Cena suggestiva a pochi metri dall'acqua con degustazione di vini e tartare di tonno rosso.",
-        whatToOrderOrDo: "Grigliata mista di gamberoni e calamari con calice di vino bianco siciliano.",
-        mapsQuery: "Ristorante+Alcastello+Brucoli"
-      }
-    ]
-  },
-  {
-    id: "piano-spiaggia-agnone",
-    name: "Piano 3: 'Spiaggia d'Oro con Vista Etna & Tradizione'",
-    tagline: "Nuoto ad Agnone Bagni, colazione con granita e cannoli a Lentini, cena sul mare",
-    targetVibe: "Gusto Tradizionale, Spiaggia & Tramonto",
-    totalKmEstimate: 25,
-    badge: "Easy & Gustoso",
-    slots: [
-      {
-        period: "Mattina (09:00 - 13:00)",
-        title: "Colazione da Navarria & Bagno ad Agnone Bagni",
-        spotName: "Pasticceria Navarria -> Spiaggia Agnone",
-        townAndDistance: "Lentini (8 km) -> Agnone (16 km)",
-        description: "Inizia con la celebre granita con brioscia o cannolo alla Pasticceria Navarria a Lentini, poi dirigiti alla spiaggia sabbiosa di Agnone Bagni con vista sull'Etna.",
-        whatToOrderOrDo: "Granita di mandorla con brioscia + mattinata di mare e sole sulla sabbia dorata.",
-        mapsQuery: "Pasticceria+Navarria+Lentini"
-      },
-      {
-        period: "Pranzo (13:00 - 15:00)",
-        title: "Pranzo Panoramico sul Mare o Pane Cunzato",
-        spotName: "Il Triangolo / Pane Condito Agnone",
-        townAndDistance: "Agnone Bagni (Lungomare)",
-        description: "Pranzo sulla terrazza aerea de 'Il Triangolo' gustando frittura di paranza oppure prendi un pane caldo condito artigianale.",
-        whatToOrderOrDo: "Pane cunzato caldo con primosale, acciughe e origano, oppure impepata di cozze.",
-        mapsQuery: "Il+Triangolo+Ristorante+Agnone+Bagni"
-      },
-      {
-        period: "Pomeriggio (15:30 - 18:30)",
-        title: "Rientro in Tenuta: Tiro Carabina & Passeggiata Giardino",
-        spotName: "Tenuta di Roccadia",
-        townAndDistance: "In Struttura (0 km)",
-        description: "Rientro all'agriturismo per qualche ora di ombra e riposo tra gli agrumeti, prova di tiro a segno con la carabina e tuffo in piscina.",
-        whatToOrderOrDo: "Relax pomeridiano e prova sportiva nel parco botanico.",
-        photoUrl: "/photos/selected_6.jpg",
-        mapsQuery: "Agriturismo+Roccadia+Carlentini"
-      },
-      {
-        period: "Aperitivo / Tramonto (19:00 - 20:30)",
-        title: "Tramonto tra le Colline di Carlentini",
-        spotName: "Tenuta di Roccadia - Belvedere",
-        townAndDistance: "In Struttura (0 km)",
-        description: "Goditi i colori infuocati del tramonto che illuminano l'Etna e la piana di Catania direttamente dai punti panoramici del feudo.",
-        whatToOrderOrDo: "Calice di Nerello Mascalese con tagliere di salumi locali.",
-        photoUrl: "/photos/selected_7.jpg",
-        mapsQuery: "Agriturismo+Roccadia+Carlentini"
-      },
-      {
-        period: "Cena & Serata (20:30 - 23:30)",
-        title: "Cena Tradizionale da Paolo al Nuovo Mulino",
-        spotName: "Ristorante Da Paolo Al Nuovo Mulino",
-        townAndDistance: "Carlentini (7 km - 10 min)",
-        description: "Breve salto a Carlentini per una cena autentica e ricca in una delle trattorie più stimate del circondario.",
-        whatToOrderOrDo: "Cavatelli alla marinara e pesce spada alla griglia.",
-        mapsQuery: "Ristorante+Da+Paolo+Al+Nuovo+Mulino+Carlentini"
-      }
-    ]
-  },
-  {
-    id: "piano-canyon-pantalica-sortino",
-    name: "Piano 4: 'Archeo-Trekking nel Canyon & I Pizzoli di Sortino'",
-    tagline: "Bagno nelle pozze del Fiume Anapo a Pantalica UNESCO e cena con i famosi Pizzoli a legna",
-    targetVibe: "Natura Selvaggia, Fiumi d'Acqua Dolce & Street Food Ibleo",
-    totalKmEstimate: 30,
-    badge: "Avventura & Canyon",
-    slots: [
-      {
-        period: "Mattina (09:00 - 13:00)",
-        title: "Trekking a Pantalica & Bagno nel Fiume Anapo",
-        spotName: "Riserva Naturale Valle dell'Anapo",
-        townAndDistance: "Sortino (28 km - 32 min)",
-        description: "Immergiti nel canyon calcareo patrimonio UNESCO. Percorri il sentiero pianeggiante della vecchia ferrovia e goditi un bagno rigenerante nelle pozze d'acqua dolce cristallina del torrente Anapo.",
-        whatToOrderOrDo: "Scarpe con grip, costume, asciugamano e 1.5L d'acqua a persona.",
-        mapsQuery: "Riserva+Naturale+Orientata+Pantalica+Sortino"
-      },
-      {
-        period: "Pranzo (13:00 - 15:00)",
-        title: "Picnic nel Canyon o Spuntino Tipico Ibleo",
-        spotName: "Aree Sosta Valle dell'Anapo",
-        townAndDistance: "Valle dell'Anapo",
-        description: "Pranzo al sacco con pane di Lentini, formaggio pecorino e pomodori secchi all'ombra degli alberi di platano lungo il fiume.",
-        whatToOrderOrDo: "Pane di Lentini farcito comprato prima di partire.",
-        mapsQuery: "Riserva+Naturale+Orientata+Pantalica+Sortino"
-      },
-      {
-        period: "Pomeriggio (15:30 - 18:30)",
-        title: "Visita al Borgo Storico di Sortino & Rientro Roccadia",
-        spotName: "Sortino Centro / Tenuta Roccadia",
-        townAndDistance: "Sortino / Carlentini (25 min)",
-        description: "Passeggiata nel centro barocco di Sortino (famoso per le sue chiese e il miele di timo) e rientro pomeridiano in tenuta per doccia e idromassaggio.",
-        whatToOrderOrDo: "Acquista un vasetto di Miele di Timo dei Monti Iblei.",
-        photoUrl: "/photos/selected_2.jpg",
-        mapsQuery: "Sortino+Siracusa"
-      },
-      {
-        period: "Aperitivo / Tramonto (19:00 - 20:30)",
-        title: "Aperitivo con Vini IGT in Agriturismo",
-        spotName: "Bottega Roccadia",
-        townAndDistance: "In Struttura (0 km)",
-        description: "Degustazione dell'Olio Extravergine d'Oliva e dei vini dell'azienda prima della cena serale.",
-        whatToOrderOrDo: "Bruschette calde con Olio EVO appena franto.",
-        photoUrl: "/photos/selected_5.jpg",
-        mapsQuery: "Agriturismo+Roccadia+Carlentini"
-      },
-      {
-        period: "Cena & Serata (20:30 - 23:30)",
-        title: "Cena dei Pizzoli da Cantunera a Sortino",
-        spotName: "Pizzoleria Cantunera / La Tavernetta",
-        townAndDistance: "Sortino (28 km - 30 min)",
-        description: "La vera gloria gastronomica locale: il Pizzolo di Sortino cotto nel forno a legna, croccantissimo all'esterno e morbidamente farcito all'interno.",
-        whatToOrderOrDo: "Pizzolo classico salsiccia e verdure + Pizzolo dolce al pistacchio.",
-        mapsQuery: "Pizzoleria+Cantunera+Sortino"
-      }
-    ]
   }
 ];

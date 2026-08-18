@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Sun, Trees, Waves, ShieldCheck, ArrowRight, Target, Anchor } from 'lucide-react';
+import { ArrowRight, Compass, MapPin } from 'lucide-react';
 import { TENUTA_INFO } from '../data/roccadiaData';
 
 interface HeroBannerProps {
@@ -9,91 +9,68 @@ interface HeroBannerProps {
 
 export const HeroBanner: React.FC<HeroBannerProps> = ({ onStartExplore, onOpenPlans }) => {
   return (
-    <div className="relative overflow-hidden rounded-3xl mx-4 mt-4 mb-8 bg-[#1E293B] text-white shadow-2xl">
-      {/* Background Image using the user's verified selected photo */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center opacity-35 mix-blend-overlay scale-105 transition-transform duration-1000"
-        style={{ backgroundImage: `url('/photos/selected_1.jpg')` }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#1E293B] via-[#1E293B]/75 to-transparent" />
-      
-      {/* Mediterranean Atmosphere Glows */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#D9A05B]/20 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#963E27]/30 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none" />
-
-      {/* Content Container */}
-      <div className="relative max-w-5xl mx-auto px-6 py-10 md:py-14 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-8">
+    <div className="relative overflow-hidden rounded-[2.5rem] bg-[#F5F2EB] border border-[#2D2A26]/10 shadow-sm mx-1 mb-10 transition-all">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         
-        {/* Main Text */}
-        <div className="space-y-4 max-w-2xl">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#963E27]/80 backdrop-blur-md border border-white/20 text-xs font-semibold tracking-wide text-white shadow-sm">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#D9A05B]" />
-            <span>Monastero Cistercense Anno 1070 • Carlentini (SR)</span>
+        {/* Left Column: Editorial Headline & Intros */}
+        <div className="lg:col-span-7 space-y-6">
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-[#2D2A26]/10 text-xs font-medium text-[#963E27] tracking-wider uppercase">
+            <span>Dimora Cistercense 1070 d.C. • Carlentini (SR)</span>
           </div>
 
-          <h1 className="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl leading-tight text-[#FDFBF7]">
-            Cosa Fare a <span className="text-[#D9A05B] underline decoration-[#963E27]">Roccadia & Dintorni</span> (&lt; 30 min)
+          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl text-[#2D2A26] font-normal leading-[1.08]">
+            Vivi Roccadia & la Costa Iblea nel raggio di 25 min.
           </h1>
 
-          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-normal">
-            Tiro con la carabina, maneggio cavalli, 3 piscine e fattoria qui in agriturismo. Più gite in gommone e calette a <strong>Brucoli</strong>, aperifish al tramonto sul fiordo, spiaggia dorata ad <strong>Agnone Bagni</strong>, <strong>Pantalica</strong> e i sapori autentici della Sicilia orientale.
+          <p className="text-base sm:text-lg text-[#736E65] font-light leading-relaxed max-w-xl">
+            Tiro con la carabina, passeggiate a cavallo e 3 piscine all'aperto qui in tenuta. Calette nascoste in gommone e aperifish al tramonto a <strong>Brucoli</strong>, mare dorato ad <strong>Agnone</strong> e il fascino antico di <strong>Pantalica</strong>.
           </p>
 
-          {/* Quick Category Badges */}
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-2 text-xs">
-            <span className="flex items-center px-3 py-1 rounded-xl bg-white/10 backdrop-blur-sm text-slate-200 border border-white/10">
-              <Target className="w-3.5 h-3.5 mr-1.5 text-amber-400" />
-              Tiro Carabina & Cavalli (0 km)
-            </span>
-            <span className="flex items-center px-3 py-1 rounded-xl bg-white/10 backdrop-blur-sm text-slate-200 border border-white/10">
-              <Anchor className="w-3.5 h-3.5 mr-1.5 text-sky-400" />
-              Brucoli Fiordo & Calette (20 min)
-            </span>
-            <span className="flex items-center px-3 py-1 rounded-xl bg-white/10 backdrop-blur-sm text-slate-200 border border-white/10">
-              <Waves className="w-3.5 h-3.5 mr-1.5 text-amber-300" />
-              Agnone Spiaggia Vista Etna (18 min)
-            </span>
-          </div>
-
-          {/* Action CTAs */}
-          <div className="pt-3 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
+          <div className="pt-2 flex flex-wrap items-center gap-3 text-xs">
             <button
               onClick={onOpenPlans}
-              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#963E27] to-[#732E1C] hover:from-[#732E1C] hover:to-[#572214] text-white text-xs font-bold shadow-lg transition-all flex items-center justify-center space-x-2 group"
+              className="px-6 py-3.5 rounded-full bg-[#2D2A26] hover:bg-[#1E293B] text-[#FAF8F5] text-xs font-medium tracking-wide transition-all shadow-md flex items-center space-x-2 group cursor-pointer"
             >
-              <span>Vedi i Piani Giornata Completi</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <span>Sfoglia i Piani Giornata</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </button>
+
             <button
               onClick={onStartExplore}
-              className="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition-colors flex items-center justify-center"
+              className="px-6 py-3.5 rounded-full bg-white hover:bg-[#FAF8F5] text-[#2D2A26] border border-[#2D2A26]/15 text-xs font-medium transition-colors flex items-center cursor-pointer"
             >
-              <MapPin className="w-4 h-4 mr-2 text-[#D9A05B]" />
+              <Compass className="w-3.5 h-3.5 mr-2 text-[#963E27]" />
               Esplora Tutti i Posti
             </button>
           </div>
         </div>
 
-        {/* Feature Cards Column */}
-        <div className="w-full md:w-80 grid grid-cols-2 md:grid-cols-1 gap-3">
-          <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 text-left">
-            <span className="block text-xl font-bold font-serif text-[#D9A05B]">10 - 25 Minuti</span>
-            <span className="text-xs text-slate-300">Tempo medio in auto da Roccadia a tutte le mete</span>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 text-left">
-            <span className="block text-xl font-bold font-serif text-[#D9A05B]">4 Piani Dedicati</span>
-            <span className="text-xs text-slate-300">Dalla mattina alla sera senza perdersi nulla</span>
-          </div>
-
-          <div className="col-span-2 md:col-span-1 p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 text-left flex items-center space-x-3">
-            <Sun className="w-7 h-7 text-amber-400 shrink-0" />
-            <div>
-              <span className="block text-xs font-bold text-white">Consiglio Rapido Serale</span>
-              <span className="text-[11px] text-slate-300 leading-tight block">
-                Aperifish al SUDcafè a Brucoli o Pizzoli ripieni a Sortino!
+        {/* Right Column: Refined Editorial Photo Collage / Spotlight */}
+        <div className="lg:col-span-5 relative">
+          <div className="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden shadow-xl border border-white/60">
+            <img
+              src="/photos/selected_1.jpg"
+              alt="Tenuta di Roccadia"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+            
+            <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
+              <span className="text-[10px] font-medium tracking-widest uppercase text-amber-200 block">
+                Panorama Feudo
               </span>
+              <h3 className="font-editorial text-2xl font-normal leading-tight text-[#FAF8F5]">
+                14 Ettari di agrumeti biologici con vista aperta sull'Etna
+              </h3>
             </div>
+          </div>
+
+          {/* Floating Subtle Quote Chip */}
+          <div className="hidden sm:flex absolute -bottom-4 -left-6 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl border border-[#2D2A26]/10 shadow-lg items-center space-x-3 max-w-xs">
+            <MapPin className="w-4 h-4 text-[#963E27] shrink-0" />
+            <span className="text-[11px] text-[#524D45] font-light leading-snug">
+              Tutte le mete e ristoranti distano tra i <strong>10 e i 25 minuti</strong> in auto.
+            </span>
           </div>
         </div>
 

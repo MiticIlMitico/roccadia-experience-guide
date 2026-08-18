@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Calendar, Utensils, Camera, Phone, MapPin, Sun } from 'lucide-react';
+import { Compass, Calendar, Utensils, Camera, Phone, MapPin } from 'lucide-react';
 import { TENUTA_INFO } from '../data/roccadiaData';
 
 interface NavbarProps {
@@ -14,127 +14,119 @@ export const Navbar: React.FC<NavbarProps> = ({
   completedCount
 }) => {
   return (
-    <header className="sticky top-0 z-50 glass-panel shadow-sm border-b border-[#963E27]/10">
-      {/* Top micro bar */}
-      <div className="bg-[#1E293B] text-[#FDFBF7] text-xs py-1.5 px-4">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <div className="flex items-center space-x-3">
-            <span className="flex items-center font-semibold text-[#D9A05B]">
-              <MapPin className="w-3.5 h-3.5 mr-1" />
-              {TENUTA_INFO.town}
-            </span>
-            <span className="hidden sm:inline text-slate-400">|</span>
-            <span className="hidden sm:flex items-center text-slate-300">
-              <Sun className="w-3.5 h-3.5 mr-1 text-amber-400" />
-              Attività & Ristoranti entro 30 min di auto
-            </span>
-          </div>
-          <div className="flex items-center space-x-3">
-            <a
-              href={`tel:${TENUTA_INFO.phone}`}
-              className="flex items-center text-[#D9A05B] hover:underline font-semibold"
-            >
-              <Phone className="w-3 h-3 mr-1" />
-              <span className="hidden sm:inline">Reception:</span> {TENUTA_INFO.phone}
-            </a>
-          </div>
+    <header className="sticky top-0 z-50 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#2D2A26]/10 transition-all">
+      {/* Top subtle micro line */}
+      <div className="max-w-7xl mx-auto px-6 py-2 flex justify-between items-center text-[11px] text-[#736E65] border-b border-[#2D2A26]/5 font-light">
+        <div className="flex items-center space-x-2">
+          <MapPin className="w-3 h-3 text-[#963E27]" />
+          <span>{TENUTA_INFO.town} • Sicilia Orientale</span>
+        </div>
+        <div className="flex items-center space-x-4">
+          <a
+            href={`tel:${TENUTA_INFO.phone}`}
+            className="hover:text-[#963E27] transition-colors flex items-center"
+          >
+            <Phone className="w-3 h-3 mr-1 text-[#963E27]" />
+            <span>Reception: {TENUTA_INFO.phone}</span>
+          </a>
         </div>
       </div>
 
-      {/* Main Nav */}
-      <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      {/* Main Bar */}
+      <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between">
+        
         {/* Brand */}
         <div 
           onClick={() => setActiveTab('piani')}
           className="cursor-pointer flex items-center space-x-3 group"
         >
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#963E27] to-[#732E1C] flex items-center justify-center text-white font-serif font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
+          <div className="w-9 h-9 rounded-full bg-[#963E27] text-white flex items-center justify-center font-editorial text-xl font-normal shadow-sm group-hover:scale-105 transition-transform">
             R
           </div>
           <div>
-            <span className="block font-serif font-bold text-lg md:text-xl text-[#963E27] leading-tight">
+            <span className="block font-editorial text-2xl text-[#2D2A26] font-normal leading-tight">
               Tenuta di Roccadia
             </span>
-            <span className="block text-[11px] font-semibold text-[#4A5D4E] tracking-wider uppercase">
-              Guida Esperienze & Dintorni
+            <span className="block text-[10px] tracking-[0.2em] font-medium text-[#736E65] uppercase">
+              Guest Experience Guide
             </span>
           </div>
         </div>
 
-        {/* Desktop Tabs */}
-        <nav className="hidden md:flex items-center space-x-1 bg-[#F7F3EB] p-1.5 rounded-2xl border border-[#963E27]/10">
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center space-x-1 bg-[#F5F2EB] p-1.5 rounded-full border border-[#2D2A26]/10">
           <button
             onClick={() => setActiveTab('piani')}
-            className={`flex items-center px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${
+            className={`flex items-center px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all cursor-pointer ${
               activeTab === 'piani'
-                ? 'bg-[#963E27] text-white shadow-md'
-                : 'text-[#1E293B] hover:bg-[#963E27]/10'
+                ? 'bg-[#2D2A26] text-white shadow-sm'
+                : 'text-[#524D45] hover:text-[#2D2A26] hover:bg-white/50'
             }`}
           >
-            <Calendar className="w-4 h-4 mr-1.5" />
+            <Calendar className="w-3.5 h-3.5 mr-1.5" />
             Piani Giornata
           </button>
 
           <button
             onClick={() => setActiveTab('esplora')}
-            className={`flex items-center px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${
+            className={`flex items-center px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all cursor-pointer ${
               activeTab === 'esplora'
-                ? 'bg-[#963E27] text-white shadow-md'
-                : 'text-[#1E293B] hover:bg-[#963E27]/10'
+                ? 'bg-[#2D2A26] text-white shadow-sm'
+                : 'text-[#524D45] hover:text-[#2D2A26] hover:bg-white/50'
             }`}
           >
-            <Compass className="w-4 h-4 mr-1.5" />
+            <Compass className="w-3.5 h-3.5 mr-1.5" />
             Tutti i Posti (&lt; 30 min)
           </button>
 
           <button
             onClick={() => setActiveTab('ristoranti')}
-            className={`flex items-center px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${
+            className={`flex items-center px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all cursor-pointer ${
               activeTab === 'ristoranti'
-                ? 'bg-[#963E27] text-white shadow-md'
-                : 'text-[#1E293B] hover:bg-[#963E27]/10'
+                ? 'bg-[#2D2A26] text-white shadow-sm'
+                : 'text-[#524D45] hover:text-[#2D2A26] hover:bg-white/50'
             }`}
           >
-            <Utensils className="w-4 h-4 mr-1.5" />
+            <Utensils className="w-3.5 h-3.5 mr-1.5" />
             Ristoranti & Aperitivi
           </button>
 
           <button
             onClick={() => setActiveTab('galleria')}
-            className={`flex items-center px-4 py-2 rounded-xl text-xs font-extrabold transition-all relative ${
+            className={`flex items-center px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all cursor-pointer relative ${
               activeTab === 'galleria'
-                ? 'bg-[#963E27] text-white shadow-md'
-                : 'text-[#1E293B] hover:bg-[#963E27]/10'
+                ? 'bg-[#2D2A26] text-white shadow-sm'
+                : 'text-[#524D45] hover:text-[#2D2A26] hover:bg-white/50'
             }`}
           >
-            <Camera className="w-4 h-4 mr-1.5" />
-            Foto & Preferiti
+            <Camera className="w-3.5 h-3.5 mr-1.5" />
+            Foto
             {completedCount > 0 && (
-              <span className="ml-1.5 bg-[#D9A05B] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+              <span className="ml-1.5 bg-[#963E27] text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full">
                 {completedCount}
               </span>
             )}
           </button>
         </nav>
 
-        {/* Quick Action Button */}
+        {/* Quick GPS Navigator link */}
         <a
           href={`https://maps.google.com/?q=${encodeURIComponent(TENUTA_INFO.coordinates)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl bg-[#4A5D4E] text-white text-xs font-bold hover:bg-[#354438] transition-colors shadow-sm"
+          className="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#2D2A26] text-xs font-medium border border-[#2D2A26]/15 transition-all shadow-sm"
         >
-          <MapPin className="w-3.5 h-3.5 mr-1.5" />
+          <MapPin className="w-3.5 h-3.5 mr-1.5 text-[#963E27]" />
           Navigatore
         </a>
       </div>
 
       {/* Mobile Sticky Bottom Tab Bar */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FDFBF7]/95 backdrop-blur-md border-t border-[#963E27]/15 py-2 px-3 flex justify-around items-center shadow-lg">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FAF8F5]/95 backdrop-blur-md border-t border-[#2D2A26]/10 py-2.5 px-4 flex justify-around items-center shadow-lg">
         <button
           onClick={() => setActiveTab('piani')}
-          className={`flex flex-col items-center p-1.5 rounded-xl text-xs font-semibold ${
-            activeTab === 'piani' ? 'text-[#963E27] font-bold' : 'text-slate-600'
+          className={`flex flex-col items-center p-1 rounded-xl text-xs font-medium transition-colors ${
+            activeTab === 'piani' ? 'text-[#963E27] font-semibold' : 'text-[#736E65]'
           }`}
         >
           <Calendar className="w-5 h-5 mb-0.5" />
@@ -143,8 +135,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         <button
           onClick={() => setActiveTab('esplora')}
-          className={`flex flex-col items-center p-1.5 rounded-xl text-xs font-semibold ${
-            activeTab === 'esplora' ? 'text-[#963E27] font-bold' : 'text-slate-600'
+          className={`flex flex-col items-center p-1 rounded-xl text-xs font-medium transition-colors ${
+            activeTab === 'esplora' ? 'text-[#963E27] font-semibold' : 'text-[#736E65]'
           }`}
         >
           <Compass className="w-5 h-5 mb-0.5" />
@@ -153,8 +145,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         <button
           onClick={() => setActiveTab('ristoranti')}
-          className={`flex flex-col items-center p-1.5 rounded-xl text-xs font-semibold ${
-            activeTab === 'ristoranti' ? 'text-[#963E27] font-bold' : 'text-slate-600'
+          className={`flex flex-col items-center p-1 rounded-xl text-xs font-medium transition-colors ${
+            activeTab === 'ristoranti' ? 'text-[#963E27] font-semibold' : 'text-[#736E65]'
           }`}
         >
           <Utensils className="w-5 h-5 mb-0.5" />
@@ -163,14 +155,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         <button
           onClick={() => setActiveTab('galleria')}
-          className={`flex flex-col items-center p-1.5 rounded-xl text-xs font-semibold relative ${
-            activeTab === 'galleria' ? 'text-[#963E27] font-bold' : 'text-slate-600'
+          className={`flex flex-col items-center p-1 rounded-xl text-xs font-medium transition-colors relative ${
+            activeTab === 'galleria' ? 'text-[#963E27] font-semibold' : 'text-[#736E65]'
           }`}
         >
           <Camera className="w-5 h-5 mb-0.5" />
           <span>Foto</span>
           {completedCount > 0 && (
-            <span className="absolute -top-1 right-2 bg-[#D9A05B] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+            <span className="absolute -top-1 right-2 bg-[#963E27] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
               {completedCount}
             </span>
           )}

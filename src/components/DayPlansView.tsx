@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Compass, Clock, MapPin, Sparkles, Navigation, ArrowRight, ShieldCheck, Sun } from 'lucide-react';
+import { Clock, MapPin, Navigation, ArrowRight, Sparkles, Compass } from 'lucide-react';
 import { FULL_DAY_PLANS } from '../data/roccadiaData';
 
 export const DayPlansView: React.FC = () => {
@@ -8,153 +8,185 @@ export const DayPlansView: React.FC = () => {
   const activePlan = FULL_DAY_PLANS.find((p) => p.id === selectedPlanId) || FULL_DAY_PLANS[0];
 
   return (
-    <section className="space-y-6">
-      {/* Header Banner */}
-      <div className="bg-[#1E293B] text-white p-6 sm:p-8 rounded-3xl relative overflow-hidden shadow-xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#D9A05B]/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative max-w-3xl space-y-2">
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#D9A05B]/30 border border-[#D9A05B]/40 text-[#D9A05B] text-xs font-bold uppercase tracking-wider">
-            <Compass className="w-3.5 h-3.5 mr-1.5" />
-            Piani Giornata Strutturati (&lt; 30 min)
-          </span>
-          <h2 className="font-serif font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#FDFBF7]">
-            Cosa Fare Durante il Giorno & la Sera
-          </h2>
-          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Piani completi pensati per ogni momento della giornata: dalla colazione e attività del mattino al pranzo, relax pomeridiano, aperitivo al tramonto e cena tipica nel raggio di 25-30 minuti.
-          </p>
-        </div>
+    <section className="space-y-12 animate-fade-in">
+      
+      {/* Editorial Section Header */}
+      <div className="max-w-3xl space-y-3 px-1">
+        <span className="text-[11px] font-semibold tracking-[0.2em] text-[#963E27] uppercase">
+          Curated Itineraries • Carlentini & Dintorni
+        </span>
+        <h2 className="font-editorial text-4xl sm:text-5xl md:text-6xl text-[#2D2A26] font-normal leading-[1.05]">
+          Piani di Giornata
+        </h2>
+        <p className="text-sm sm:text-base text-[#736E65] font-light leading-relaxed">
+          Percorsi strutturati dalla prima luce del mattino alla notte, studiati per muoversi in totale armonia nel raggio di 25 minuti dalla tenuta.
+        </p>
       </div>
 
-      {/* Plan Selector Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {FULL_DAY_PLANS.map((plan) => (
-          <button
-            key={plan.id}
-            onClick={() => setSelectedPlanId(plan.id)}
-            className={`p-4 rounded-2xl border text-left transition-all flex flex-col justify-between ${
-              selectedPlanId === plan.id
-                ? 'bg-[#963E27] text-white border-[#963E27] shadow-xl scale-[1.02]'
-                : 'bg-[#F7F3EB] text-[#1E293B] border-[#963E27]/15 hover:bg-[#963E27]/5'
-            }`}
-          >
-            <div>
-              <div className="flex justify-between items-center mb-2">
-                <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
-                  selectedPlanId === plan.id ? 'bg-white/20 text-white' : 'bg-[#963E27]/10 text-[#963E27]'
-                }`}>
+      {/* Vertical Photo-Cards Carousel / Grid (Aspect Ratio 4:5 / 3:4) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {FULL_DAY_PLANS.map((plan) => {
+          const isSelected = selectedPlanId === plan.id;
+          return (
+            <button
+              key={plan.id}
+              onClick={() => setSelectedPlanId(plan.id)}
+              className={`group relative w-full aspect-[3/4] rounded-3xl overflow-hidden text-left transition-all duration-500 cursor-pointer ${
+                isSelected
+                  ? 'ring-2 ring-[#963E27] ring-offset-4 ring-offset-[#FAF8F5] shadow-2xl scale-[1.02]'
+                  : 'opacity-85 hover:opacity-100 hover:scale-[1.01] shadow-md'
+              }`}
+            >
+              {/* Full-bleed Cover Image */}
+              <img
+                src={plan.coverPhoto}
+                alt={plan.name}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                loading="lazy"
+              />
+
+              {/* Gentle Vignette / Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10 transition-opacity duration-300" />
+
+              {/* Minimal Top Pill Badge */}
+              <div className="absolute top-4 left-4 flex items-center space-x-2">
+                <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-medium tracking-wide text-white border border-white/20">
                   {plan.badge}
                 </span>
-                <span className="text-[11px] opacity-80 flex items-center font-bold">
-                  <MapPin className="w-3 h-3 mr-0.5" />
+                <span className="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-[11px] font-light text-white/90">
                   ~{plan.totalKmEstimate} km
                 </span>
               </div>
-              <h3 className="font-serif font-bold text-sm leading-snug">
-                {plan.name}
-              </h3>
-            </div>
-            <p className={`text-[11px] mt-2 line-clamp-2 ${selectedPlanId === plan.id ? 'text-amber-200' : 'text-[#4A5D4E]'}`}>
-              {plan.targetVibe}
-            </p>
-          </button>
-        ))}
+
+              {/* Bottom Title & Selection Indicator */}
+              <div className="absolute bottom-0 left-0 right-0 p-5 space-y-2 text-white">
+                <h3 className="font-editorial text-2xl sm:text-3xl leading-tight font-normal text-[#FAF8F5]">
+                  {plan.name}
+                </h3>
+                
+                <div className="flex items-center justify-between text-xs text-white/70 pt-1">
+                  <span className="font-light tracking-wide">{plan.targetVibe}</span>
+                  <span className={`text-[11px] font-medium transition-all ${
+                    isSelected ? 'text-[#D9A05B] underline' : 'group-hover:text-white'
+                  }`}>
+                    {isSelected ? 'In visione' : 'Esplora →'}
+                  </span>
+                </div>
+              </div>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Active Plan Timeline Details */}
-      <div className="bg-[#F7F3EB] p-6 sm:p-8 rounded-3xl border border-[#963E27]/15 card-elevation space-y-6">
+      {/* Selected Itinerary Clean Timeline View */}
+      <div className="mt-14 space-y-10 pt-4 border-t border-[#2D2A26]/10">
         
-        <div className="border-b border-[#963E27]/15 pb-4 flex flex-col md:flex-row justify-between md:items-center gap-2">
-          <div>
-            <span className="text-xs font-bold text-[#963E27] uppercase tracking-wider">
-              {activePlan.badge} • Raggio massimo {activePlan.totalKmEstimate} km
+        {/* Active Plan Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2">
+          <div className="space-y-1.5 max-w-2xl">
+            <span className="text-[11px] font-semibold tracking-widest text-[#963E27] uppercase">
+              {activePlan.badge} • Itinerario Dettagliato
             </span>
-            <h3 className="font-serif font-bold text-2xl text-[#1E293B] mt-0.5">
+            <h3 className="font-editorial text-3xl sm:text-4xl text-[#2D2A26] font-normal">
               {activePlan.name}
             </h3>
-            <p className="text-xs text-[#4A5D4E] font-semibold mt-1">
+            <p className="text-sm text-[#736E65] font-light italic">
               "{activePlan.tagline}"
             </p>
           </div>
+
+          <div className="text-xs text-[#736E65] font-light flex items-center space-x-2">
+            <span>Raggio complessivo:</span>
+            <strong className="text-[#2D2A26] font-medium">{activePlan.totalKmEstimate} km di percorrenza</strong>
+          </div>
         </div>
 
-        {/* Timeline Slots */}
-        <div className="relative border-l-2 border-[#963E27]/30 ml-3 sm:ml-4 pl-6 sm:pl-8 space-y-8 py-2">
+        {/* Streamlined Minimalist Editorial Timeline */}
+        <div className="space-y-12">
           {activePlan.slots.map((slot, idx) => (
-            <div key={idx} className="relative group">
-              
-              {/* Timeline marker */}
-              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-6 h-6 rounded-full bg-[#963E27] text-white flex items-center justify-center text-xs font-bold shadow-md">
-                {idx + 1}
+            <article 
+              key={idx}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center group"
+            >
+              {/* Left: 16:9 Panoramic Rounded Image or Editorial Texture */}
+              <div className="lg:col-span-5 relative w-full aspect-[16/9] rounded-3xl overflow-hidden bg-[#EAE4D9] shadow-sm">
+                {slot.photoUrl ? (
+                  <img
+                    src={slot.photoUrl}
+                    alt={slot.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-[#FAF8F5] to-[#F5F2EB] flex items-center justify-center p-6 border border-[#2D2A26]/5">
+                    <div className="text-center space-y-1">
+                      <Compass className="w-8 h-8 text-[#963E27]/40 mx-auto" />
+                      <span className="font-editorial text-lg text-[#2D2A26]/70 block">
+                        {slot.spotName}
+                      </span>
+                    </div>
+                  </div>
+                )}
+                
+                {/* Subtle Period Tag */}
+                <div className="absolute top-3 left-3">
+                  <span className="px-3 py-1 rounded-full bg-[#2D2A26]/70 backdrop-blur-md text-[10px] font-medium tracking-wider uppercase text-white">
+                    {slot.period}
+                  </span>
+                </div>
               </div>
 
-              {/* Period pill */}
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1E293B] text-amber-300 text-xs font-bold">
-                  <Clock className="w-3.5 h-3.5 mr-1 text-[#D9A05B]" />
-                  {slot.period}
-                </span>
-
-                <span className="inline-flex items-center text-xs text-[#4A5D4E] font-semibold bg-white px-2.5 py-1 rounded-lg border border-slate-200">
-                  <MapPin className="w-3 h-3 mr-1 text-[#963E27]" />
-                  {slot.townAndDistance}
-                </span>
-              </div>
-
-              {/* Slot card */}
-              <div className="bg-white p-5 rounded-2xl border border-[#963E27]/10 shadow-sm space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <h4 className="font-serif font-bold text-lg text-[#1E293B]">
-                    {slot.title}
-                  </h4>
-                  <span className="text-xs font-bold text-[#963E27] bg-[#963E27]/10 px-2.5 py-0.5 rounded-full self-start sm:self-auto">
-                    {slot.spotName}
+              {/* Right: Clean Editorial Text Details */}
+              <div className="lg:col-span-7 space-y-3.5">
+                
+                {/* Time & Distance Minimal Meta */}
+                <div className="flex items-center space-x-4 text-xs text-[#736E65] font-light">
+                  <span className="flex items-center">
+                    <Clock className="w-3.5 h-3.5 mr-1.5 text-[#963E27]/70" />
+                    {slot.timeRange}
+                  </span>
+                  <span>•</span>
+                  <span className="flex items-center">
+                    <MapPin className="w-3.5 h-3.5 mr-1.5 text-[#963E27]/70" />
+                    {slot.townAndDistance}
                   </span>
                 </div>
 
-                <p className="text-xs text-slate-700 leading-relaxed">
+                {/* Step Title */}
+                <h4 className="font-editorial text-2xl sm:text-3xl text-[#2D2A26] font-normal leading-snug">
+                  {slot.title}
+                </h4>
+
+                {/* Single Synthetic Sentence */}
+                <p className="text-sm sm:text-base text-[#524D45] font-light leading-relaxed">
                   {slot.description}
                 </p>
 
-                {/* Photo if present in selected photos */}
-                {slot.photoUrl && (
-                  <div className="h-44 w-full rounded-2xl overflow-hidden bg-slate-800">
-                    <img
-                      src={slot.photoUrl}
-                      alt={slot.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
-                )}
-
-                {/* Practical recommendation */}
-                <div className="p-3 bg-amber-500/10 rounded-xl border border-amber-500/20 text-xs flex items-start text-slate-800">
-                  <Sparkles className="w-4 h-4 text-[#963E27] mr-2 shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-[#963E27]">Cosa fare / ordinare sul posto: </strong>
+                {/* Essential Practical Tip & Navigation */}
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <div className="text-[#736E65] font-light italic flex items-center">
+                    <span className="text-[#963E27] font-medium mr-1.5">Nota pratica:</span>
                     <span>{slot.whatToOrderOrDo}</span>
                   </div>
-                </div>
 
-                {/* Quick Map Button */}
-                <div className="pt-2 flex justify-end">
                   <a
                     href={`https://maps.google.com/?q=${encodeURIComponent(slot.mapsQuery)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#4A5D4E] hover:bg-[#354438] text-white text-xs font-bold transition-colors shadow-sm"
+                    className="inline-flex items-center text-xs font-medium text-[#963E27] hover:text-[#732E1C] transition-colors self-start sm:self-auto group/link"
                   >
-                    <Navigation className="w-3 h-3 mr-1" />
-                    Apri Mappa & Navigatore
+                    <span>Apri su Mappa</span>
+                    <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover/link:translate-x-0.5 transition-transform" />
                   </a>
                 </div>
-              </div>
 
-            </div>
+              </div>
+            </article>
           ))}
         </div>
 
       </div>
+
     </section>
   );
 };

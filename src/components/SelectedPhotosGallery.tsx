@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Camera, Eye, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Eye, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SELECTED_PHOTOS } from '../data/roccadiaData';
 
 export const SelectedPhotosGallery: React.FC = () => {
@@ -26,54 +26,52 @@ export const SelectedPhotosGallery: React.FC = () => {
   };
 
   return (
-    <section className="space-y-6">
-      {/* Header Banner */}
-      <div className="bg-[#963E27] text-white p-6 sm:p-8 rounded-3xl relative overflow-hidden shadow-xl">
-        <div className="relative max-w-3xl space-y-2">
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider">
-            <Camera className="w-3.5 h-3.5 mr-1.5" />
-            Galleria Autentica
-          </span>
-          <h2 className="font-serif font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#FDFBF7]">
-            Scorci Reali della Tenuta di Roccadia
-          </h2>
-          <p className="text-white/80 text-xs sm:text-sm leading-relaxed">
-            Foto autentiche scattate direttamente sul posto: gli spazi aperti, i sentieri tra gli agrumi e le atmosfere dell'agriturismo a Carlentini.
-          </p>
-        </div>
+    <section className="space-y-10 animate-fade-in">
+      
+      {/* Editorial Header */}
+      <div className="max-w-3xl space-y-3 px-1">
+        <span className="text-[11px] font-semibold tracking-[0.2em] text-[#963E27] uppercase">
+          Visual Journal • Tenuta di Roccadia
+        </span>
+        <h2 className="font-editorial text-4xl sm:text-5xl text-[#2D2A26] font-normal leading-tight">
+          Galleria Fotografica
+        </h2>
+        <p className="text-sm sm:text-base text-[#736E65] font-light leading-relaxed">
+          Scatti autentici che raccontano l'architettura monastica, la quiete degli agrumeti e la luce sulle colline di Carlentini.
+        </p>
       </div>
 
-      {/* Gallery Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {/* Editorial Gallery Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {SELECTED_PHOTOS.map((photo, index) => (
           <div
             key={photo.id}
             onClick={() => openLightbox(index)}
-            className="group relative h-64 rounded-3xl overflow-hidden cursor-pointer shadow-md bg-slate-900 border border-[#963E27]/15 hover:border-[#963E27]/50 transition-all duration-300"
+            className="group relative aspect-[4/5] rounded-[2rem] overflow-hidden cursor-pointer shadow-sm bg-[#EAE4D9] border border-[#2D2A26]/10"
           >
             <img
               src={photo.url}
               alt={photo.caption}
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
             {/* Tag Badge */}
-            <div className="absolute top-3 left-3">
-              <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[11px] font-bold text-amber-300 border border-white/10">
+            <div className="absolute top-4 left-4">
+              <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-medium tracking-wider text-white border border-white/20 uppercase">
                 {photo.tag}
               </span>
             </div>
 
             {/* Caption */}
-            <div className="absolute bottom-3 left-3 right-3 text-white">
-              <p className="text-xs font-medium leading-snug line-clamp-2">
+            <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
+              <p className="text-xs font-light leading-snug line-clamp-2 text-[#FAF8F5]">
                 {photo.caption}
               </p>
-              <span className="text-[10px] text-amber-200 mt-1 inline-flex items-center group-hover:underline">
+              <span className="text-[10px] text-amber-200 inline-flex items-center group-hover:underline">
                 <Eye className="w-3 h-3 mr-1" />
-                Ingrandisci foto
+                Ingrandisci
               </span>
             </div>
           </div>
@@ -85,21 +83,21 @@ export const SelectedPhotosGallery: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fade-in">
           <button
             onClick={closeLightbox}
-            className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors"
+            className="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-6 h-6" />
           </button>
 
           <button
             onClick={prevPhoto}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
 
           <button
             onClick={nextPhoto}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             <ChevronRight className="w-6 h-6" />
           </button>
@@ -108,19 +106,20 @@ export const SelectedPhotosGallery: React.FC = () => {
             <img
               src={SELECTED_PHOTOS[activePhotoIdx].url}
               alt={SELECTED_PHOTOS[activePhotoIdx].caption}
-              className="max-h-[75vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
+              className="max-h-[75vh] w-auto max-w-full rounded-[1.5rem] object-contain shadow-2xl"
             />
             <div className="mt-3 text-center text-white">
-              <span className="px-3 py-1 rounded-full bg-[#963E27] text-xs font-bold mr-2">
+              <span className="px-3 py-1 rounded-full bg-[#963E27] text-[10px] font-medium tracking-wider uppercase mr-2">
                 {SELECTED_PHOTOS[activePhotoIdx].tag}
               </span>
-              <span className="text-sm font-medium text-slate-200">
+              <span className="text-sm font-light text-slate-200">
                 {SELECTED_PHOTOS[activePhotoIdx].caption}
               </span>
             </div>
           </div>
         </div>
       )}
+
     </section>
   );
 };

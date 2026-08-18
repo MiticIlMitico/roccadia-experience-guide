@@ -17,7 +17,7 @@ export interface Spot {
   description: string;
   mustDoOrEat: string[];
   recommendedVenueOrDish?: string;
-  photoUrl?: string; // only if in selected photos
+  photoUrl?: string; // from selected photos
   practicalTips: string;
   priceLevel?: '€' | '€€' | '€€€';
   googleMapsQuery: string;
@@ -27,10 +27,11 @@ export interface Spot {
 
 export interface DayPlanSlot {
   period: string;
+  timeRange: string;
   title: string;
   spotName: string;
   townAndDistance: string;
-  description: string;
+  description: string; // single synthetic phrase
   whatToOrderOrDo: string;
   photoUrl?: string;
   mapsQuery: string;
@@ -43,6 +44,7 @@ export interface FullDayPlan {
   targetVibe: string;
   totalKmEstimate: number;
   badge: string;
+  coverPhoto: string;
   slots: DayPlanSlot[];
 }
 

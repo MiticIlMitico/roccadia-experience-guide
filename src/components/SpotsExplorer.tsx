@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Filter, Search, RefreshCw, MapPin, Compass, Utensils, Anchor, Target, Trees } from 'lucide-react';
+import { Search, RefreshCw, Compass } from 'lucide-react';
 import { Spot, LocationCategory, ExperienceType, ExperienceTimeSlot } from '../types';
 import { SpotCard } from './SpotCard';
 
@@ -42,51 +42,45 @@ export const SpotsExplorer: React.FC<SpotsExplorerProps> = ({
   };
 
   return (
-    <section className="space-y-6">
-      {/* Control Panel */}
-      <div className="bg-[#F7F3EB] p-6 rounded-3xl border border-[#963E27]/15 card-elevation space-y-4">
+    <section className="space-y-10 animate-fade-in">
+      
+      {/* Editorial Header */}
+      <div className="max-w-3xl space-y-3 px-1">
+        <span className="text-[11px] font-semibold tracking-[0.2em] text-[#963E27] uppercase">
+          Directory • Attività & Luoghi
+        </span>
+        <h2 className="font-editorial text-4xl sm:text-5xl text-[#2D2A26] font-normal leading-tight">
+          Tutti i Posti entro 30 Minuti
+        </h2>
+        <p className="text-sm sm:text-base text-[#736E65] font-light leading-relaxed">
+          Dalla tenuta alle scogliere di Brucoli, dalle colline di Lentini alle acque dell'Anapo a Pantalica.
+        </p>
+      </div>
+
+      {/* Editorial Filter Controls */}
+      <div className="p-6 sm:p-8 rounded-[2rem] bg-[#F5F2EB] border border-[#2D2A26]/10 space-y-5">
         
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <span className="flex items-center text-xs font-bold text-[#963E27] uppercase tracking-wider mb-1">
-              <Compass className="w-4 h-4 mr-1 text-[#D9A05B]" />
-              Esplora Attività, Ristoranti & Calette
-            </span>
-            <h2 className="font-serif font-bold text-2xl md:text-3xl text-[#1E293B]">
-              Tutto nel Raggio di 30 Minuti da Roccadia
-            </h2>
-          </div>
-
-          {(selectedCategory !== 'all' || selectedType !== 'all' || selectedTimeSlot !== 'all' || searchQuery) && (
-            <button
-              onClick={resetFilters}
-              className="self-start md:self-auto px-3.5 py-1.5 rounded-xl bg-[#963E27]/10 hover:bg-[#963E27]/20 text-[#963E27] text-xs font-bold transition-colors flex items-center"
-            >
-              <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
-              Azzera Filtri
-            </button>
-          )}
-        </div>
-
-        {/* Search input */}
+        {/* Search Input */}
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-4 top-3.5" />
+          <Search className="w-4 h-4 text-[#736E65] absolute left-4 top-3.5" />
           <input
             type="text"
-            placeholder="Cerca posti, piatti, borghi (es. Brucoli, gommone, carabina, ricotta, pizza, Pantalica...)"
+            placeholder="Cerca per nome, borgo, o attività (es. Brucoli, carabina, cavalli, pasta, Pantalica...)"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-[#963E27]/20 text-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#963E27]/40 shadow-sm"
+            className="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-[#2D2A26]/10 text-xs sm:text-sm text-[#2D2A26] placeholder-[#736E65]/70 focus:outline-none focus:ring-1 focus:ring-[#963E27]"
           />
         </div>
 
-        {/* Filters Group */}
-        <div className="space-y-3 pt-2 text-xs">
+        {/* Filter Pills Groups */}
+        <div className="space-y-4 pt-1 text-xs">
           
-          {/* Distance Filter */}
+          {/* Distance */}
           <div>
-            <span className="block font-bold text-slate-700 mb-1.5">Raggio di Distanza:</span>
-            <div className="flex flex-wrap gap-1.5">
+            <span className="text-[10px] font-semibold tracking-wider text-[#736E65] uppercase block mb-2">
+              Distanza da Roccadia
+            </span>
+            <div className="flex flex-wrap gap-2">
               {[
                 { id: 'all', label: 'Tutti i Posti' },
                 { id: 'in_tenuta', label: 'In Tenuta (0 km)' },
@@ -96,10 +90,10 @@ export const SpotsExplorer: React.FC<SpotsExplorerProps> = ({
                 <button
                   key={c.id}
                   onClick={() => setSelectedCategory(c.id as any)}
-                  className={`px-3 py-2 rounded-xl font-bold transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs transition-all cursor-pointer ${
                     selectedCategory === c.id
-                      ? 'bg-[#963E27] text-white shadow-md'
-                      : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+                      ? 'bg-[#2D2A26] text-white'
+                      : 'bg-white text-[#524D45] border border-[#2D2A26]/10 hover:bg-[#FAF8F5]'
                   }`}
                 >
                   {c.label}
@@ -108,12 +102,12 @@ export const SpotsExplorer: React.FC<SpotsExplorerProps> = ({
             </div>
           </div>
 
-          {/* Type & Time Filters */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            
-            {/* Category / Type */}
+          {/* Types & Time */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div>
-              <span className="block font-bold text-slate-700 mb-1.5">Tipologia di Attività:</span>
+              <span className="text-[10px] font-semibold tracking-wider text-[#736E65] uppercase block mb-2">
+                Tipologia
+              </span>
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { id: 'all', label: 'Tutte' },
@@ -125,10 +119,10 @@ export const SpotsExplorer: React.FC<SpotsExplorerProps> = ({
                   <button
                     key={t.id}
                     onClick={() => setSelectedType(t.id as any)}
-                    className={`px-2.5 py-1.5 rounded-lg font-semibold transition-all ${
+                    className={`px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer ${
                       selectedType === t.id
-                        ? 'bg-[#4A5D4E] text-white'
-                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                        ? 'bg-[#963E27] text-white'
+                        : 'bg-white text-[#524D45] border border-[#2D2A26]/10 hover:bg-[#FAF8F5]'
                     }`}
                   >
                     {t.label}
@@ -137,63 +131,64 @@ export const SpotsExplorer: React.FC<SpotsExplorerProps> = ({
               </div>
             </div>
 
-            {/* Time Slot */}
             <div>
-              <span className="block font-bold text-slate-700 mb-1.5">Momento della Giornata:</span>
+              <span className="text-[10px] font-semibold tracking-wider text-[#736E65] uppercase block mb-2">
+                Momento della Giornata
+              </span>
               <div className="flex flex-wrap gap-1.5">
                 {[
-                  { id: 'all', label: 'Qualsiasi Orario' },
-                  { id: 'giorno', label: 'Giorno & Sole' },
-                  { id: 'tramonto', label: 'Tramonto & Aperitivo' },
-                  { id: 'sera', label: 'Cena & Serata' }
-                ].map((slot) => (
+                  { id: 'all', label: 'Qualsiasi' },
+                  { id: 'giorno', label: 'Giorno' },
+                  { id: 'tramonto', label: 'Tramonto' },
+                  { id: 'sera', label: 'Sera' }
+                ].map((s) => (
                   <button
-                    key={slot.id}
-                    onClick={() => setSelectedTimeSlot(slot.id as any)}
-                    className={`px-2.5 py-1.5 rounded-lg font-semibold transition-all ${
-                      selectedTimeSlot === slot.id
-                        ? 'bg-[#D9A05B] text-white'
-                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                    key={s.id}
+                    onClick={() => setSelectedTimeSlot(s.id as any)}
+                    className={`px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer ${
+                      selectedTimeSlot === s.id
+                        ? 'bg-[#C98A4B] text-white'
+                        : 'bg-white text-[#524D45] border border-[#2D2A26]/10 hover:bg-[#FAF8F5]'
                     }`}
                   >
-                    {slot.label}
+                    {s.label}
                   </button>
                 ))}
               </div>
             </div>
-
           </div>
 
         </div>
 
       </div>
 
-      {/* Grid Results */}
+      {/* Grid of Results */}
       <div>
-        <div className="flex justify-between items-center mb-4 px-2">
-          <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">
-            Trovati <span className="text-[#963E27] font-extrabold">{filteredSpots.length}</span> posti
-          </p>
-
-          {completedIds.length > 0 && (
-            <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-              {completedIds.length} salvati nei tuoi preferiti
-            </span>
+        <div className="flex justify-between items-center mb-6 px-1 text-xs text-[#736E65]">
+          <span>Mostrando <strong>{filteredSpots.length}</strong> luoghi</span>
+          {(selectedCategory !== 'all' || selectedType !== 'all' || selectedTimeSlot !== 'all' || searchQuery) && (
+            <button
+              onClick={resetFilters}
+              className="text-[#963E27] hover:underline flex items-center cursor-pointer"
+            >
+              <RefreshCw className="w-3 h-3 mr-1" />
+              Azzera filtri
+            </button>
           )}
         </div>
 
         {filteredSpots.length === 0 ? (
-          <div className="text-center py-12 bg-white rounded-3xl border border-dashed border-slate-300 p-8 space-y-3">
-            <Filter className="w-10 h-10 mx-auto text-slate-300" />
-            <h3 className="font-serif font-bold text-lg text-slate-700">Nessun posto trovato con questi filtri</h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              Prova ad allargare i filtri di distanza o di orario per scoprire tutte le mete disponibili.
+          <div className="text-center py-16 bg-[#F5F2EB] rounded-[2rem] border border-[#2D2A26]/10 p-8 space-y-3">
+            <Compass className="w-8 h-8 mx-auto text-[#736E65]/50" />
+            <h3 className="font-editorial text-2xl text-[#2D2A26]">Nessun posto trovato</h3>
+            <p className="text-xs text-[#736E65] max-w-sm mx-auto font-light">
+              Prova ad azzerare i filtri per visualizzare tutte le destinazioni.
             </p>
             <button
               onClick={resetFilters}
-              className="px-4 py-2 bg-[#963E27] text-white text-xs font-bold rounded-xl shadow-sm"
+              className="px-5 py-2 bg-[#2D2A26] text-white text-xs font-medium rounded-full cursor-pointer"
             >
-              Azzera Tutti i Filtri
+              Mostra tutto
             </button>
           </div>
         ) : (
@@ -209,6 +204,7 @@ export const SpotsExplorer: React.FC<SpotsExplorerProps> = ({
           </div>
         )}
       </div>
+
     </section>
   );
 };

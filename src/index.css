@@ -2,76 +2,64 @@
 
 @layer base {
   :root {
+    --bg-organic: #FAF8F5;
+    --bg-card: #F5F2EB;
+    --bg-card-hover: #EFECE3;
+    --text-main: #2D2A26;
+    --text-muted: #736E65;
     --color-terracotta: #963E27;
-    --color-terracotta-dark: #732E1C;
-    --color-olive: #4A5D4E;
-    --color-olive-dark: #354438;
-    --color-amber: #D9A05B;
-    --color-sand: #FDFBF7;
-    --color-sand-card: #F7F3EB;
-    --color-slate-dark: #1E293B;
-    --color-azure: #2C5282;
+    --color-sage: #5E6D5B;
+    --color-amber-warm: #C98A4B;
   }
   
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: var(--color-sand);
-    color: var(--color-slate-dark);
+    background-color: var(--bg-organic);
+    color: var(--text-main);
     overflow-x: hidden;
+    letter-spacing: -0.01em;
   }
 
-  h1, h2, h3, .font-serif {
-    font-family: 'Playfair Display', serif;
+  h1, h2, h3, h4, .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.02em;
   }
 }
 
-/* Glassmorphism & Custom UI Utilities */
-.glass-panel {
-  background: rgba(253, 251, 247, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(150, 62, 39, 0.12);
+/* Editorial Glass & Luxury Accents */
+.editorial-card {
+  background-color: #FAF8F5;
+  border: 1px solid rgba(45, 42, 38, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.glass-panel-dark {
-  background: rgba(30, 41, 59, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.editorial-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(150, 62, 39, 0.25);
+  box-shadow: 0 16px 32px -8px rgba(45, 42, 38, 0.06);
 }
 
-.card-elevation {
-  box-shadow: 0 10px 30px -10px rgba(150, 62, 39, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.card-elevation:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -15px rgba(150, 62, 39, 0.16), 0 8px 20px -4px rgba(0, 0, 0, 0.06);
-}
-
-/* Custom Scrollbar */
+/* Subtle luxury scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F7F3EB;
+  background: #FAF8F5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D9A05B;
-  border-radius: 4px;
+  background: #D9D2C5;
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #963E27;
 }
 
-/* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.4s ease-out forwards;
+  animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
