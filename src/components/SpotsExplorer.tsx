@@ -5,15 +5,9 @@ import { SpotCard } from './SpotCard';
 
 interface SpotsExplorerProps {
   spots: Spot[];
-  completedIds: string[];
-  onToggleCompleted: (id: string) => void;
 }
 
-export const SpotsExplorer: React.FC<SpotsExplorerProps> = ({
-  spots,
-  completedIds,
-  onToggleCompleted
-}) => {
+export const SpotsExplorer: React.FC<SpotsExplorerProps> = ({ spots }) => {
   const [selectedCategory, setSelectedCategory] = useState<LocationCategory | 'all'>('all');
   const [selectedType, setSelectedType] = useState<ExperienceType | 'all'>('all');
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<ExperienceTimeSlot | 'all'>('all');
@@ -53,7 +47,7 @@ export const SpotsExplorer: React.FC<SpotsExplorerProps> = ({
           Tutti i Posti entro 30 Minuti
         </h2>
         <p className="text-sm sm:text-base text-[#736E65] font-light leading-relaxed">
-          Dalla tenuta alle scogliere di Brucoli, dalle colline di Lentini alle acque dell'Anapo a Pantalica.
+          Dalla tenuta alle scogliere di Brucoli, dalle colline di Lentini alle acque dell'Anapo a Pantalica. Clicca su qualsiasi scheda per approfondire.
         </p>
       </div>
 
@@ -197,8 +191,6 @@ export const SpotsExplorer: React.FC<SpotsExplorerProps> = ({
               <SpotCard
                 key={spot.id}
                 spot={spot}
-                isCompleted={completedIds.includes(spot.id)}
-                onToggleCompleted={onToggleCompleted}
               />
             ))}
           </div>

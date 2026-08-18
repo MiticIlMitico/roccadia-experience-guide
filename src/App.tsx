@@ -10,40 +10,22 @@ import { ALL_SPOTS } from './data/roccadiaData';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'piani' | 'esplora' | 'ristoranti' | 'galleria'>('piani');
-  const [completedIds, setCompletedIds] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem('roccadia_completed_spots');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
 
+  // Smooth scroll to top when tab changes
   useEffect(() => {
-    try {
-      localStorage.setItem('roccadia_completed_spots', JSON.stringify(completedIds));
-    } catch (e) {
-      console.error(e);
-    }
-  }, [completedIds]);
-
-  const handleToggleCompleted = (id: string) => {
-    setCompletedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [activeTab]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#1E293B]">
-      {/* Header Navbar */}
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#2D2A26]">
+      {/* Header & Mobile Bottom Bar Navigation */}
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        completedCount={completedIds.length}
       />
 
       {/* Main Content Body */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 md:px-6 py-4 space-y-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 py-6 space-y-10">
         
         {/* Top Hero Banner */}
         <HeroBanner
@@ -59,8 +41,6 @@ export const App: React.FC = () => {
         {activeTab === 'esplora' && (
           <SpotsExplorer
             spots={ALL_SPOTS}
-            completedIds={completedIds}
-            onToggleCompleted={handleToggleCompleted}
           />
         )}
 

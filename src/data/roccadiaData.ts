@@ -5,8 +5,8 @@ export const TENUTA_INFO = {
   town: "Carlentini (SR)",
   fullAddress: "Contrada Roccadia, 96013 Carlentini (SR), Sicilia",
   coordinates: "37.2831, 15.0142",
-  history: "Antico monastero cistercense fondato nel 1070 d.C. dal Conte Ruggero d'Altavilla, incastonato tra 14 ettari di agrumeti biologici.",
-  extension: "14 Ettari di agrumeti, parco botanico, 3 piscine e vista panoramica sull'Etna",
+  history: "Fondata nel 1070 d.C. dal Conte Ruggero d'Altavilla come monastero cistercense, legata alla memoria dell'icona della Madonna di Roccadia.",
+  extension: "14 Ettari di agrumeti biologici, parco botanico, 3 piscine e vista panoramica sull'Etna",
   phone: "+39 095 990142",
   website: "https://www.roccadia.com",
 };
@@ -16,43 +16,50 @@ export const SELECTED_PHOTOS: SelectedPhoto[] = [
     id: "photo_1",
     url: "/photos/selected_1.jpg",
     caption: "Quiete rurale tra le colline e gli agrumeti di Carlentini",
-    tag: "Tenuta"
+    tag: "Tenuta",
+    deepDescription: "Gli ampi spazi esterni della tenuta di 14 ettari offrono una vista panoramica che spazia dalla Piana di Catania fino alle pendici dell'Etna, ideale per passeggiate all'aria aperta."
   },
   {
     id: "photo_2",
     url: "/photos/selected_2.jpg",
     caption: "Atmosfera senza tempo tra i viali e la vegetazione mediterranea",
-    tag: "Atmosfera"
+    tag: "Atmosfera",
+    deepDescription: "I sentieri botanici attraversano coltivazioni biologiche di arance rosse, limoni e piante tropicali, dove si svolgono le escursioni a cavallo."
   },
   {
     id: "photo_3",
     url: "/photos/selected_3.jpg",
     caption: "La luce calda del sole siciliano sulle terrazze della tenuta",
-    tag: "Natura"
+    tag: "Natura",
+    deepDescription: "Il microclima collinare di Carlentini regala una brezza piacevole anche nelle giornate più calde, perfetta per sostare a bordo piscina o nei giardini."
   },
   {
     id: "photo_4",
     url: "/photos/selected_4.jpg",
     caption: "Angoli di decompressione e paesaggi rurali",
-    tag: "Relax"
+    tag: "Relax",
+    deepDescription: "La struttura unisce il fascino storico dell'antico insediamento monastico del 1070 a comfort moderni come percorsi idromassaggio e solarium attrezzato."
   },
   {
     id: "photo_5",
     url: "/photos/selected_5.jpg",
     caption: "La vista aperta sulla piana di Catania fino alle pendici dell'Etna",
-    tag: "Panorama"
+    tag: "Panorama",
+    deepDescription: "Dalle terrazze panoramiche si assiste a tramonti spettacolari con il profilo maestoso del vulcano che si colora di tonalità ambrate e viola."
   },
   {
     id: "photo_6",
     url: "/photos/selected_6.jpg",
     caption: "Dettagli in pietra e architettura rurale monastica",
-    tag: "Architettura"
+    tag: "Architettura",
+    deepDescription: "Le murature in pietra viva e le travi in legno richiamano le radici cistercensi del feudo, mantenendo intatto lo spirito contadino e accogliente."
   },
   {
     id: "photo_7",
     url: "/photos/selected_7.jpg",
     caption: "I toni dorati del tramonto che chiudono la giornata in campagna",
-    tag: "Tramonto"
+    tag: "Tramonto",
+    deepDescription: "L'ora d'oro in tenuta è il momento perfetto per un calice di vino locale accompagnato da bruschette all'Olio Extravergine d'Oliva aziendale."
   }
 ];
 
@@ -74,6 +81,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "In Tenuta • 0 km",
         description: "Sessione di tiro sportivo al bersaglio tra i colli e passeggiata guidata a cavallo all'ombra degli agrumeti.",
         whatToOrderOrDo: "Attrezzatura fornita in reception, passeggiata a cavallo consigliata alle 11:00.",
+        curiosityOrDeepDive: "La tenuta alleva cavalli addestrati e docili adatti anche a chi non è mai salito in sella prima. Gli istruttori guidano lungo sentieri ombreggiati tra gli aranci.",
         photoUrl: "/photos/selected_2.jpg",
         mapsQuery: "Agriturismo+Roccadia+Carlentini"
       },
@@ -85,6 +93,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "In Tenuta • 0 km",
         description: "Cucina della tradizione servita in veranda con pasta fresca di grani antichi e prodotti biologici del feudo.",
         whatToOrderOrDo: "Antipasto della casa con formaggi iblei, calice di vino locale e cannolo finale.",
+        curiosityOrDeepDive: "Le farine utilizzate provengono da varietà autoctone siciliane come Timilia e Russello, lavorate a pietra e a basso indice glicemico.",
         photoUrl: "/photos/selected_5.jpg",
         mapsQuery: "Agriturismo+Roccadia+Carlentini"
       },
@@ -96,6 +105,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "In Tenuta • 0 km",
         description: "Pomeriggio rigenerante sui lettini a bordo vasca con vista aperta sulla piana fino al vulcano.",
         whatToOrderOrDo: "Accesso solarium con servizio drink a bordo piscina o partita a calcetto.",
+        curiosityOrDeepDive: "Le 3 piscine sono disposte su terrazzamenti diversi per garantire tranquillità sia a chi cerca silenzio assoluto, sia a chi desidera nuotare.",
         photoUrl: "/photos/selected_3.jpg",
         mapsQuery: "Agriturismo+Roccadia+Carlentini"
       },
@@ -107,6 +117,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Brucoli • 20 km (24 min)",
         description: "Tavolo a pelo d'acqua di fronte al Castello Aragonese per ammirare il calar del sole con fritturina di paranza.",
         whatToOrderOrDo: "Aperi-fish con calice di Catarratto o Spritz siciliano all'arancia rossa.",
+        curiosityOrDeepDive: "Il fiordo di Brucoli è un canale naturale scavato dal torrente Porcaria, storicamente usato fin dai Greci come rifugio protetto per le imbarcazioni.",
         mapsQuery: "SUDcafe+Brucoli"
       },
       {
@@ -117,6 +128,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Brucoli • Porto Canale",
         description: "Spaghetti ai ricci di mare e pescato del giorno cucinato secondo tradizione marinara.",
         whatToOrderOrDo: "Spaghetti ai ricci di mare, crudi di gambero rosso e vino Etna Bianco DOC.",
+        curiosityOrDeepDive: "Il borgo conserva ancora l'atmosfera dei marinai: la sera le luci dei gozzi colorati si riflettono sull'acqua creando uno scenario incantevole.",
         mapsQuery: "Ristorante+I+Rizzari+Brucoli"
       }
     ]
@@ -138,6 +150,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Brucoli • 20 km (22 min)",
         description: "Noleggio gommone 40cv senza patente per raggiungere lo Scoglio della Tartaruga e le Grotte del Saraceno.",
         whatToOrderOrDo: "Noleggio mezza giornata con maschera per snorkeling tra acque cristalline.",
+        curiosityOrDeepDive: "Lo Scoglio della Tartaruga nella Baia di Arcile deve il suo nome alla singolare conformazione geologica che ricorda un grande carapace affiorante dal mare.",
         photoUrl: "/photos/selected_4.jpg",
         mapsQuery: "Marina+di+Brucoli"
       },
@@ -149,6 +162,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Brucoli • Centro",
         description: "Sosta informale in trattoria per assaporare i primi piatti a base di frutti di mare appena pescati.",
         whatToOrderOrDo: "Spaghetti alle vongole veraci o sauté di cozze locali.",
+        curiosityOrDeepDive: "Il pesce viene sbarcato ogni mattina presto dai pescatori locali direttamente sulle banchine del canale.",
         mapsQuery: "Brucoli+Augusta+Ristorante"
       },
       {
@@ -159,6 +173,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Augusta • 15 min",
         description: "Scogliere scenografiche al Faro di Santa Croce o rientro all'idromassaggio privato della tenuta.",
         whatToOrderOrDo: "Scarpe da scoglio per il faro o relax in agriturismo.",
+        curiosityOrDeepDive: "Il Faro di Santa Croce si erge su alte falesie calcaree affacciate sul mare aperto con fondali profondi e ricchi di fauna marina.",
         photoUrl: "/photos/selected_6.jpg",
         mapsQuery: "Faro+di+Santa+Croce+Augusta"
       },
@@ -170,6 +185,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Brucoli • Baia",
         description: "Atmosfera rilassata sul lungomare illuminato dalle luci del borgo e delle barche ormeggiate.",
         whatToOrderOrDo: "Cocktail signature con agrumi di Sicilia o vino frizzante vulcanico.",
+        curiosityOrDeepDive: "Un locale moderno con piscina e terrazze panoramiche dove assaggiare cocktail artigianali accompagnati da stuzzichini gourmet.",
         mapsQuery: "Vita+Brucoli"
       },
       {
@@ -180,6 +196,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Brucoli",
         description: "Cena raffinata con vista diretta sulle mura del castello del XV secolo bagnato dal mare.",
         whatToOrderOrDo: "Tartare di tonno rosso e grigliata di calamari e gamberoni.",
+        curiosityOrDeepDive: "Il Castello Aragonese fu edificato nel 1467 dal re Giovanni d'Aragona come baluardo difensivo contro le incursioni dei pirati ottomani.",
         mapsQuery: "Ristorante+Alcastello+Brucoli"
       }
     ]
@@ -201,6 +218,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Lentini (8 km) -> Agnone (16 km)",
         description: "Celebre granita di mandorla con brioscia col tuppo a Lentini, poi nuotate sulla spiaggia dorata con l'Etna sullo sfondo.",
         whatToOrderOrDo: "Granita e cannolo da Navarria, poi telo mare sul litorale di Agnone.",
+        curiosityOrDeepDive: "La granita della pasticceria Navarria viene preparata con mandorle di Avola selezionate e mantecata a mano secondo ricetta centenaria.",
         mapsQuery: "Pasticceria+Navarria+Lentini"
       },
       {
@@ -211,6 +229,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Agnone Bagni • Lungomare",
         description: "Pranzo sul mare con vista sul golfo di Catania gustando pesce fresco o pane caldo artigianale.",
         whatToOrderOrDo: "Pane cunzato caldo con primosale e origano, o linguine allo scoglio.",
+        curiosityOrDeepDive: "Il Triangolo è una delle mete storiche del litorale agnonese: la terrazza sembra una nave sospesa sull'acqua.",
         mapsQuery: "Il+Triangolo+Ristorante+Agnone+Bagni"
       },
       {
@@ -221,6 +240,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "In Tenuta • 0 km",
         description: "Rientro pomeridiano all'ombra degli agrumeti, prova di tiro a segno sportivo e idromassaggio.",
         whatToOrderOrDo: "Richiedi la postazione di tiro in reception o rilassati nei giardini.",
+        curiosityOrDeepDive: "L'aria pomeridiana tra gli agrumeti rilascia oli essenziali di zagara e limone che favoriscono il rilassamento psicofisico.",
         photoUrl: "/photos/selected_1.jpg",
         mapsQuery: "Agriturismo+Roccadia+Carlentini"
       },
@@ -232,6 +252,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "In Tenuta • 0 km",
         description: "Uno dei momenti più suggestivi: i raggi del tramonto che illuminano la piana e la silhouette del vulcano.",
         whatToOrderOrDo: "Calice di Nerello Mascalese con bruschette all'Olio EVO del feudo.",
+        curiosityOrDeepDive: "La posizione collinare a 200m slm garantisce una vista a 180 gradi che abbraccia il mare di Augusta, la piana catanese e l'Etna.",
         photoUrl: "/photos/selected_7.jpg",
         mapsQuery: "Agriturismo+Roccadia+Carlentini"
       },
@@ -243,6 +264,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Carlentini • 7 km (10 min)",
         description: "Cena in una delle trattorie più stimate dell'entroterra per generosi piatti di pesce fresco e primi marinari.",
         whatToOrderOrDo: "Gran antipasto misto di mare e cavatelli ai frutti di mare.",
+        curiosityOrDeepDive: "Una delle trattorie più amate dai residenti di Carlentini e Lentini per l'ottimo rapporto qualità-prezzo e il pescato sempre freschissimo.",
         mapsQuery: "Ristorante+Da+Paolo+Al+Nuovo+Mulino+Carlentini"
       }
     ]
@@ -264,6 +286,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Sortino • 28 km (32 min)",
         description: "Discesa nel canyon calcareo tra 5.000 tombe rupestri e bagno rigenerante nelle pozze d'acqua dolce cristallina.",
         whatToOrderOrDo: "Scarpe da ginnastica/trekking, costume sotto i vestiti e 1.5L d'acqua a persona.",
+        curiosityOrDeepDive: "Pantalica racchiude oltre 5.000 tombe scavate a mano nella roccia calcarea tra il XIII e l'VIII secolo a.C., disposte su pareti verticali a nido d'ape.",
         mapsQuery: "Riserva+Naturale+Orientata+Pantalica+Sortino"
       },
       {
@@ -274,6 +297,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Valle dell'Anapo",
         description: "Pausa pranzo all'ombra dei platani secolari lungo il corso dell'Anapo con pane di Lentini farcito.",
         whatToOrderOrDo: "Pane di Lentini al sesamo con caciocavallo ibleo e pomodori secchi.",
+        curiosityOrDeepDive: "Il sentiero segue il tracciato della vecchia ferrovia a scartamento ridotto Siracusa-Ragusa-Vizzini, oggi convertita in percorso cicloturistico e pedonale.",
         mapsQuery: "Riserva+Naturale+Orientata+Pantalica+Sortino"
       },
       {
@@ -284,6 +308,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Sortino • 25 min",
         description: "Passeggiata tra le chiese barocche e le botteghe del miele di timo, prima di rientrare in tenuta per doccia e relax.",
         whatToOrderOrDo: "Acquisto del rinomato Miele di Timo dei Monti Iblei.",
+        curiosityOrDeepDive: "Il miele di timo di Sortino è rinomato fin dai tempi dei Romani, menzionato anche da Virgilio per le sue proprietà aromatiche uniche.",
         photoUrl: "/photos/selected_3.jpg",
         mapsQuery: "Sortino+Siracusa"
       },
@@ -295,6 +320,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "In Tenuta • 0 km",
         description: "Degustazione dei prodotti biologici aziendali nel silenzio della campagna.",
         whatToOrderOrDo: "Pane casereccio con Olio EVO appena franto e calice di vino siciliano.",
+        curiosityOrDeepDive: "L'Olio Extravergine d'Oliva Roccadia viene molito a freddo entro 12 ore dalla raccolta per preservare polifenoli e profumi erbacei.",
         photoUrl: "/photos/selected_5.jpg",
         mapsQuery: "Agriturismo+Roccadia+Carlentini"
       },
@@ -306,6 +332,7 @@ export const FULL_DAY_PLANS: FullDayPlan[] = [
         townAndDistance: "Sortino • 28 km (30 min)",
         description: "La vera gloria gastronomica locale: il Pizzolo croccante cotto a legna, farcito e servito fumante.",
         whatToOrderOrDo: "Pizzolo classico salsiccia e verdure + Pizzolo dolce al pistacchio di Bronte.",
+        curiosityOrDeepDive: "Il Pizzolo nasce a Sortino come evoluzione della tradizionale focaccia contadina: viene inciso a metà, cosparso di origano e formaggio grattugiato e infornato due volte.",
         mapsQuery: "Pizzoleria+Cantunera+Sortino"
       }
     ]
@@ -324,15 +351,18 @@ export const ALL_SPOTS: Spot[] = [
     distanceKm: 0,
     driveTimeMinutes: 0,
     town: "Carlentini (In Tenuta)",
-    description: "Impianto sportivo dedicato al tiro al bersaglio con carabina ad aria compressa in totale sicurezza, affiancato da un campo da calcio a 5 in erba per sfide pomeridiane tra amici e famiglia.",
+    description: "Impianto sportivo dedicato al tiro al bersaglio con carabina ad aria compressa in totale sicurezza, affiancato da un campo da calcio a 5 in erba sintetica immerso nel verde.",
     mustDoOrEat: [
       "Tiro a bersaglio di precisione con carabina",
       "Partita a calcetto al calar del sole",
       "Attrezzature fornite in loco"
     ],
     recommendedVenueOrDish: "Area Sportiva Roccadia - Richiedi in Reception",
+    curiosityHistory: "L'attività di tiro sportivo ad aria compressa è guidata e adatta a tutti per cimentarsi nella mira e concentrazione.",
+    bestTime: "Mattina (10:00 - 12:00) o pomeriggio dalle 17:00.",
+    parkingTips: "Parcheggio interno gratuito all'agriturismo.",
     photoUrl: "/photos/selected_1.jpg",
-    practicalTips: "Attività ideale nelle ore mattutine o nel tardo pomeriggio (dalle 17:00). Prenotabile direttamente al banco accoglienza.",
+    practicalTips: "Prenotabile direttamente al banco accoglienza con 1 ora di preavviso.",
     googleMapsQuery: "Agriturismo+Roccadia+Carlentini",
     hasCarRequired: false,
     featured: true
@@ -354,6 +384,9 @@ export const ALL_SPOTS: Spot[] = [
       "Briefing iniziale e cura dei cavalli"
     ],
     recommendedVenueOrDish: "Maneggio interno Roccadia",
+    curiosityHistory: "I cavalli vivono allo stato semibrado nella tenuta e conoscono alla perfezione ogni sentiero collinare.",
+    bestTime: "Ore 11:00 oppure alle 17:30 per cogliere la luce dorata del tramonto.",
+    parkingTips: "Parcheggio interno all'agriturismo.",
     photoUrl: "/photos/selected_2.jpg",
     practicalTips: "Indossa pantaloni lunghi comodi e scarpe chiuse da ginnastica. Prenota con mezza giornata di anticipo.",
     googleMapsQuery: "Agriturismo+Roccadia+Carlentini",
@@ -377,6 +410,9 @@ export const ALL_SPOTS: Spot[] = [
       "Idromassaggio riscaldato nelle Suite Comfort"
     ],
     recommendedVenueOrDish: "Area Piscine & Solarium Roccadia",
+    curiosityHistory: "Le piscine sono incastonate tra palme e agrumeti terrazzati, offrendo una vista indisturbata sulla piana etnea.",
+    bestTime: "Dalle 11:00 alle 18:00 per godersi il massimo del sole.",
+    parkingTips: "Parcheggio interno alla tenuta.",
     photoUrl: "/photos/selected_3.jpg",
     practicalTips: "Le piscine sono attive da primavera ad autunno. Porta costume, telo e crema solare.",
     googleMapsQuery: "Agriturismo+Roccadia+Carlentini",
@@ -400,8 +436,11 @@ export const ALL_SPOTS: Spot[] = [
       "Estrazione gel fresco di Aloe Vera per la pelle"
     ],
     recommendedVenueOrDish: "Fattoria e Laboratori Didattici Roccadia",
+    curiosityHistory: "L'aloe vera coltivata nella tenuta viene raccolta a mano per preservare il gel puro ricco di vitamine e proprietà lenitive.",
+    bestTime: "Mattina dalle 10:00 alle 12:30.",
+    parkingTips: "Parcheggio interno.",
     photoUrl: "/photos/selected_4.jpg",
-    practicalTips: "Ideale la mattina dalle 10:00 alle 12:30. Esperienza consigliata per tutti.",
+    practicalTips: "Ideale la mattina prima del caldo intenso. Esperienza perfetta sia per coppie che per famiglie.",
     googleMapsQuery: "Agriturismo+Roccadia+Carlentini",
     hasCarRequired: false,
     featured: true
@@ -424,6 +463,9 @@ export const ALL_SPOTS: Spot[] = [
       "Olio Extravergine d'Oliva Roccadia & Miele di Zagara"
     ],
     recommendedVenueOrDish: "Ristorante Tenuta di Roccadia",
+    curiosityHistory: "L'olio della tenuta è certificato biologico ed estratto da cultivar autoctone siciliane (Tonda Iblea, Moresca e Nocellara Etnea).",
+    bestTime: "Pranzo dalle 13:00 alle 14:30 o cena dalle 20:00 alle 22:00.",
+    parkingTips: "Ampio parcheggio interno all'ingresso della tenuta.",
     photoUrl: "/photos/selected_5.jpg",
     practicalTips: "Tavoli riservabili in reception per pranzo o cena. Aperto tutti i giorni.",
     priceLevel: "€€",
@@ -451,7 +493,9 @@ export const ALL_SPOTS: Spot[] = [
       "Aperitivo in barca al largo al tramonto"
     ],
     recommendedVenueOrDish: "Marina di Brucoli / Nautica Glem / Easy Boats",
-    practicalTips: "Noleggio mezza giornata (09:00 - 13:30 oppure 14:00 - 18:30). Prenota con anticipo in alta stagione.",
+    curiosityHistory: "La costa tra Brucoli e Augusta è costellata di grotte carsiche sottomarine un tempo usate come rifugio da corsari e pescatori.",
+    bestTime: "Partenza ore 09:00 per mare calmo o ore 16:30 per il tramonto in barca.",
+    parkingTips: "Parcheggio comunale all'ingresso del borgo di Brucoli (a 300m dal porto).",
     priceLevel: "€€€",
     googleMapsQuery: "Porto+Canale+Brucoli+Augusta",
     hasCarRequired: true,
@@ -474,7 +518,9 @@ export const ALL_SPOTS: Spot[] = [
       "Spritz siciliano con agrumi locali al Pontile"
     ],
     recommendedVenueOrDish: "SUDcafè Brucoli / Vita Brucoli / Al Pontile",
-    practicalTips: "Arriva tra le 19:00 e le 19:30 per trovare comodamente parcheggio al porto e prendere i tavoli migliori fronte mare.",
+    curiosityHistory: "Il tramonto visto da SUDcafè riflette la luce arancione sul Castello Aragonese creando uno dei panorami più fotografati della costa ionica.",
+    bestTime: "Ore 19:00 - 20:30 per assicurarsi i tavolini sul molo.",
+    parkingTips: "Parcheggio al porto o lungo Via Canale.",
     priceLevel: "€€",
     googleMapsQuery: "SUDcafe+Brucoli",
     hasCarRequired: true,
@@ -497,7 +543,9 @@ export const ALL_SPOTS: Spot[] = [
       "Vini vulcanici bianchi dell'Etna DOC (Carricante)"
     ],
     recommendedVenueOrDish: "Ristorante I Rizzari / Ristorante Alcastello Brucoli",
-    practicalTips: "Prenota il tavolo almeno 1 giorno prima, soprattutto nel fine settimana.",
+    curiosityHistory: "I Rizzari è uno dei ristoranti di pesce più celebri della Sicilia sud-orientale, rinomato per l'eccellenza e la freschezza dei ricci di mare.",
+    bestTime: "Cena dalle 20:30 in poi.",
+    parkingTips: "Parcheggia nel piazzale principale all'ingresso di Brucoli.",
     priceLevel: "€€€",
     googleMapsQuery: "Ristorante+I+Rizzari+Brucoli",
     hasCarRequired: true,
@@ -522,7 +570,9 @@ export const ALL_SPOTS: Spot[] = [
       "Passeggiata sulla battigia fino alla scogliera"
     ],
     recommendedVenueOrDish: "Lungomare Agnone Bagni",
-    practicalTips: "Spiaggia sia libera sia con lidi attrezzati. Facile parcheggio sul lungomare.",
+    curiosityHistory: "La spiaggia di Agnone Bagni si affaccia sul Golfo di Catania: nelle giornate limpide è possibile scorgere persino le cime della Calabria.",
+    bestTime: "Dalle 09:00 alle 13:00 con mare calmo e sole mattutino.",
+    parkingTips: "Parcheggio lungo il Lungomare di Agnone Bagni.",
     googleMapsQuery: "Spiaggia+Agnone+Bagni",
     hasCarRequired: true,
     featured: true
@@ -544,7 +594,9 @@ export const ALL_SPOTS: Spot[] = [
       "Pizza estiva sulla terrazza vista mare serale"
     ],
     recommendedVenueOrDish: "Ristorante Il Triangolo / Pane Condito Agnone Bagni",
-    practicalTips: "Ideale per un pranzo estivo vista mare dopo il bagno in spiaggia.",
+    curiosityHistory: "Il Pane Cunzato viene servito fumante, condito generosamente con olio extravergine, formaggio fresco primosale, pomodoro secco e acciughe di Sciacca.",
+    bestTime: "Pranzo ore 13:00 dopo la spiaggia, o cena al tramonto ore 20:30.",
+    parkingTips: "Parcheggio fronte ristorante sul lungomare.",
     priceLevel: "€€",
     googleMapsQuery: "Il+Triangolo+Ristorante+Agnone+Bagni",
     hasCarRequired: true,
@@ -569,7 +621,9 @@ export const ALL_SPOTS: Spot[] = [
       "Pagnotta di Pane di Lentini PAT cotta su pietra"
     ],
     recommendedVenueOrDish: "Pasticceria Navarria - Via Garibaldi, Lentini",
-    practicalTips: "Visita la mattina tra le 08:30 e le 11:00 per trovare dolci e pane appena sfornati.",
+    curiosityHistory: "Il Pane di Lentini è un presidio tradizionale unico: impastato con farina di grano duro e lievito madre, viene cotto in forni a legna alimentati con gusci di mandorla.",
+    bestTime: "Mattina tra le 08:30 e le 11:00.",
+    parkingTips: "Parcheggio in Piazza Duomo o vie limitrofe a Lentini.",
     priceLevel: "€",
     googleMapsQuery: "Pasticceria+Navarria+Lentini",
     hasCarRequired: true,
@@ -592,7 +646,9 @@ export const ALL_SPOTS: Spot[] = [
       "Affreschi medievali della Chiesa Rupestre del Crocifisso"
     ],
     recommendedVenueOrDish: "Museo Archeologico di Lentini (Piazza Bellini)",
-    practicalTips: "Ottima attività culturale di mezza giornata al mattino, prima del pranzo.",
+    curiosityHistory: "Leontinoi fu una delle prime città greche fondate in Sicilia e diede i natali al celebre filosofo sofista Gorgia da Leontini.",
+    bestTime: "Mattina ore 09:30 - 12:30.",
+    parkingTips: "Parcheggio adiacente al Museo in Piazza Bellini.",
     priceLevel: "€",
     googleMapsQuery: "Museo+Archeologico+Regionale+di+Lentini",
     hasCarRequired: true,
@@ -615,7 +671,9 @@ export const ALL_SPOTS: Spot[] = [
       "Tramonto suggestivo con i riflessi dell'acqua"
     ],
     recommendedVenueOrDish: "Oasi Naturale Lago Biviere",
-    practicalTips: "Porta scarpe comode e antizanzare per le ore serali.",
+    curiosityHistory: "Il lago vanta una ricca leggenda risalente ad Ercole, che secondo il mito creò lo specchio d'acqua per donarlo a Cerere.",
+    bestTime: "Tardo pomeriggio (dalle 17:00) per avvistare il maggior numero di uccelli.",
+    parkingTips: "Area parcheggio sterrata all'ingresso dell'Oasi.",
     googleMapsQuery: "Lago+di+Lentini+Biviere",
     hasCarRequired: true,
     featured: false
@@ -637,7 +695,9 @@ export const ALL_SPOTS: Spot[] = [
       "Frittura mista di calamari e gamberi"
     ],
     recommendedVenueOrDish: "Ristorante Da Paolo Al Nuovo Mulino, Carlentini",
-    practicalTips: "A soli 10 minuti di auto dalla Tenuta di Roccadia. Ottimo per una cena informale senza fare troppa strada.",
+    curiosityHistory: "La trattoria è famosa per la generosità delle porzioni e per la fedeltà alle ricette tradizionali del territorio siracusano.",
+    bestTime: "Cena dalle 20:00 alle 22:30.",
+    parkingTips: "Parcheggio comodo dedicato ai clienti del ristorante.",
     priceLevel: "€€",
     googleMapsQuery: "Ristorante+Da+Paolo+Al+Nuovo+Mulino+Carlentini",
     hasCarRequired: true,
@@ -662,6 +722,9 @@ export const ALL_SPOTS: Spot[] = [
       "Visita delle tombe a grotticella dell'età del bronzo"
     ],
     recommendedVenueOrDish: "Varco Sortino (Ingresso Riserva Naturale Valle Anapo)",
+    curiosityHistory: "Durante il medioevo le grotte di Pantalica vennero riutilizzate dai monaci bizantini come eremi e piccole cappelle rupestri.",
+    bestTime: "Partenza al mattino entro le 09:00 per evitare il caldo durante la risalita del sentiero.",
+    parkingTips: "Parcheggio all'ingresso del Varco Sortino (Varco Fusco).",
     practicalTips: "Porta scarpe da trekking o ginnastica con grip, costume sotto i vestiti, asciugamano e almeno 1.5L d'acqua a testa.",
     googleMapsQuery: "Riserva+Naturale+Orientata+Pantalica+Sortino",
     hasCarRequired: true,
@@ -684,6 +747,9 @@ export const ALL_SPOTS: Spot[] = [
       "Pizzolo dolce ripieno di crema di pistacchio o miele di timo ibleo"
     ],
     recommendedVenueOrDish: "Pizzoleria Cantunera / Pizzeria La Tavernetta Sortino",
+    curiosityHistory: "Sortino ha brevettato il Pizzolo come prodotto agroalimentare tradizionale: la doppia infornata rende la crosta croccante e l'interno morbido e filante.",
+    bestTime: "Cena dalle 20:30 in poi.",
+    parkingTips: "Parcheggio nelle vie centrali di Sortino.",
     practicalTips: "Tappa perfetta per cena dopo l'escursione pomeridiana a Pantalica.",
     priceLevel: "€€",
     googleMapsQuery: "Pizzoleria+Cantunera+Sortino",

@@ -17,8 +17,11 @@ export interface Spot {
   description: string;
   mustDoOrEat: string[];
   recommendedVenueOrDish?: string;
+  curiosityHistory?: string;
+  bestTime?: string;
+  parkingTips?: string;
   photoUrl?: string; // from selected photos
-  practicalTips: string;
+  practicalTips?: string;
   priceLevel?: '€' | '€€' | '€€€';
   googleMapsQuery: string;
   hasCarRequired: boolean;
@@ -31,8 +34,9 @@ export interface DayPlanSlot {
   title: string;
   spotName: string;
   townAndDistance: string;
-  description: string; // single synthetic phrase
+  description: string;
   whatToOrderOrDo: string;
+  curiosityOrDeepDive?: string;
   photoUrl?: string;
   mapsQuery: string;
 }
@@ -53,4 +57,5 @@ export interface SelectedPhoto {
   url: string;
   caption: string;
   tag: string;
+  deepDescription?: string;
 }
